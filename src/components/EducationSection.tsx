@@ -103,6 +103,26 @@ export function EducationSection() {
                   />
                 </div>
               )}
+              {honor.gallery && honor.gallery.length > 0 && (
+                <div className="mb-5 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                  {honor.gallery.map((src, gIdx) => (
+                    <motion.div
+                      key={src}
+                      whileHover={{ scale: 1.05, y: -2 }}
+                      transition={{ type: "spring", stiffness: 380, damping: 24 }}
+                      className="relative aspect-[4/3] overflow-hidden rounded-lg border border-white/10 bg-black"
+                    >
+                      <Image
+                        src={src}
+                        alt={`${honor.title} — ${gIdx + 1}`}
+                        fill
+                        sizes="(max-width: 768px) 45vw, 180px"
+                        className="object-cover object-top"
+                      />
+                    </motion.div>
+                  ))}
+                </div>
+              )}
               <div className="flex items-start justify-between gap-3">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 transition-transform group-hover:scale-110">
                   <Award className="h-5 w-5" />

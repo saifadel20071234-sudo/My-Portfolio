@@ -48,6 +48,7 @@ export interface HonorItem {
   badge: string;
   description: string;
   image?: string;
+  gallery?: string[];
 }
 
 export interface CertificateItem {
@@ -473,6 +474,14 @@ export const portfolioData = {
       organization: "Kafrelsheikh National University (KNU)",
       date: "2025 – 2026",
       badge: "LEADERSHIP & SERVICE",
+      gallery: [
+        "/honors/leadership-1.jpg",
+        "/honors/leadership-2.jpg",
+        "/honors/leadership-3.jpg",
+        "/honors/leadership-4.jpg",
+        "/honors/leadership-5.jpg",
+        "/honors/leadership-6.jpg",
+      ],
       description:
         "Formally commended by the University President, Vice President, and Dean of AI for co-organizing major AI & Digital Finance conferences and serving as Freshmen Orientation Leader.",
     },

@@ -1,8 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Globe, Terminal } from "lucide-react";
+import { ArrowUpRight, ChevronDown, ChevronUp, Globe, Terminal } from "lucide-react";
 import { GithubIcon } from "@/components/BrandIcons";
 import { SpotlightCard } from "@/components/SpotlightCard";
 import { portfolioData, ProjectItem } from "@/data/portfolio";
@@ -74,6 +75,13 @@ function ProjectMockup({ project }: { project: ProjectItem }) {
 }
 
 export function ProjectsSection() {
+  const [showAll, setShowAll] = useState(false);
+  const initialCount = 4;
+  const visibleProjects = showAll
+    ? portfolioData.projects
+    : portfolioData.projects.slice(0, initialCount);
+  const hiddenCount = portfolioData.projects.length - initialCount;
+
   return (
     <section
       id="projects"
@@ -101,7 +109,7 @@ export function ProjectsSection() {
 
         {/* Alternating Project Showcases */}
         <div className="mt-10 space-y-16 sm:mt-16 sm:space-y-24 lg:space-y-28">
-          {portfolioData.projects.map((project, index) => {
+          {visibleProjects.map((project, index) => {
             const isReversed = index % 2 === 1;
             return (
               <motion.article
@@ -214,6 +222,32 @@ export function ProjectsSection() {
             );
           })}
         </div>
+
+        {/* Show All / Show Less Toggle */}
+        {hiddenCount > 0 && (
+          <div className="mt-14 flex justify-center sm:mt-20">
+            <motion.button
+              type="button"
+              onClick={() => setShowAll((prev) => !prev)}
+              whileHover={{ y: -2, scale: 1.03 }}
+              whileTap={{ scale: 0.96 }}
+              transition={{ type: "spring", stiffness: 380, damping: 24 }}
+              className="inline-flex cursor-pointer items-center gap-2.5 rounded-full border border-emerald-500/45 bg-emerald-500/15 px-7 py-3.5 font-mono text-xs font-bold tracking-wider text-emerald-300 uppercase shadow-[0_0_30px_rgba(52,211,153,0.14)] transition-colors hover:bg-emerald-400 hover:text-black"
+            >
+              {showAll ? (
+                <>
+                  Show Less Projects
+                  <ChevronUp className="h-4 w-4" />
+                </>
+              ) : (
+                <>
+                  Show All Projects ({hiddenCount} More)
+                  <ChevronDown className="h-4 w-4" />
+                </>
+              )}
+            </motion.button>
+          </div>
+        )}
 
         {/* Explore More CTA */}
         <motion.div

@@ -42,7 +42,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative border-t border-white/10 pt-24 pb-12 sm:pt-32"
+      className="relative border-t border-white/10 pt-16 pb-10 sm:pt-24 sm:pb-12 lg:pt-32"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Header */}
@@ -55,12 +55,12 @@ export function ContactSection() {
           <p className="font-mono text-xs tracking-[0.25em] text-emerald-400 uppercase">
             05 — GET IN TOUCH
           </p>
-          <h2 className="mt-3 font-display text-4xl font-extrabold tracking-tight text-white uppercase sm:text-5xl">
+          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white uppercase sm:text-4xl lg:text-5xl">
             LET&apos;S WORK <span className="text-emerald-400">TOGETHER.</span>
           </h2>
         </motion.div>
 
-        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div className="mt-8 grid grid-cols-1 gap-6 sm:mt-12 lg:grid-cols-12 lg:gap-8">
           {/* Left: Contact Info Cards */}
           <div className="space-y-4 lg:col-span-5">
             <motion.div
@@ -164,7 +164,7 @@ export function ContactSection() {
           {/* Right: Send Message Form */}
           <form
             onSubmit={handleSubmit}
-            className="rounded-2xl border border-white/10 bg-[#0b100e] p-6 sm:p-8 lg:col-span-7"
+            className="rounded-2xl border border-white/10 bg-[#0b100e] p-5 sm:p-8 lg:col-span-7"
           >
             <h3 className="text-lg font-semibold text-white">Send a message</h3>
 
@@ -226,7 +226,7 @@ export function ContactSection() {
         </div>
 
         {/* Footer */}
-        <footer className="mt-20 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-8 text-xs text-zinc-500 sm:flex-row">
+        <footer className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-8 text-center text-xs text-zinc-500 sm:mt-20 sm:flex-row sm:text-left">
           <p>© 2026 {portfolioData.fullName}. All rights reserved.</p>
           <p className="font-mono text-[11px]">
             Designed &amp; built with <span className="text-emerald-400">♥</span>{" "}

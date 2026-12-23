@@ -19,7 +19,7 @@ export function SkillsSection() {
   return (
     <section
       id="skills"
-      className="relative border-t border-white/10 py-24 sm:py-32"
+      className="relative border-t border-white/10 py-16 sm:py-24 lg:py-32"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <motion.div
@@ -31,7 +31,7 @@ export function SkillsSection() {
           <p className="font-mono text-xs tracking-[0.25em] text-emerald-400 uppercase">
             03 — MY SKILLS
           </p>
-          <h2 className="mt-3 font-display text-4xl font-extrabold tracking-tight text-white uppercase sm:text-5xl">
+          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white uppercase sm:text-4xl lg:text-5xl">
             SKILLS <span className="text-emerald-400">MAP.</span>
           </h2>
           <p className="mt-3 max-w-xl text-sm text-zinc-400 sm:text-base">
@@ -41,10 +41,10 @@ export function SkillsSection() {
         </motion.div>
 
         {/* 2-Column Interactive Map Layout */}
-        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="mt-8 grid grid-cols-1 gap-6 sm:mt-12 sm:gap-8 lg:grid-cols-12 lg:gap-10">
           {/* LEFT: Interactive Branch Map */}
           <div className="lg:col-span-4">
-            <div className="relative space-y-4 rounded-2xl border border-white/10 bg-[#080c0a]/90 p-5">
+            <div className="relative space-y-3.5 rounded-2xl border border-white/10 bg-[#080c0a]/90 p-4 sm:space-y-4 sm:p-5">
               <p className="font-mono text-[11px] tracking-[0.22em] text-zinc-500 uppercase">
                 Select Branch
               </p>
@@ -189,9 +189,9 @@ export function SkillsSection() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.25 }}
-                  className="rounded-2xl border border-white/10 bg-[#080c0a]/80 p-5 sm:p-6"
+                  className="rounded-2xl border border-white/10 bg-[#080c0a]/80 p-4 sm:p-6"
                 >
-                  <div className="mb-5 flex items-center justify-between border-b border-white/10 pb-3">
+                  <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3 sm:mb-5">
                     <span className="font-mono text-xs tracking-wider text-emerald-400 uppercase">
                       Technical Skills / {activeCategory}
                     </span>
@@ -242,7 +242,7 @@ export function SkillsSection() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.25 }}
-                  className="flex min-h-[300px] flex-col items-center justify-center rounded-2xl border border-dashed border-emerald-500/25 bg-[#080c0a]/80 p-8 text-center"
+                  className="flex min-h-[260px] flex-col items-center justify-center rounded-2xl border border-dashed border-emerald-500/25 bg-[#080c0a]/80 p-4 text-center sm:min-h-[300px] sm:p-6 lg:p-8"
                 >
                   {portfolioData.softSkills.length > 0 ? (
                     <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2">

@@ -9,7 +9,7 @@ export function EducationSection() {
   return (
     <section
       id="education"
-      className="relative border-t border-white/10 py-24 sm:py-32"
+      className="relative border-t border-white/10 py-16 sm:py-24 lg:py-32"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Header */}
@@ -22,7 +22,7 @@ export function EducationSection() {
           <p className="font-mono text-xs tracking-[0.25em] text-emerald-400 uppercase">
             04 — EDUCATION, HONORS &amp; CERTIFICATES
           </p>
-          <h2 className="mt-3 font-display text-4xl font-extrabold tracking-tight text-white uppercase sm:text-5xl">
+          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white uppercase sm:text-4xl lg:text-5xl">
             MY ACADEMIC <span className="text-emerald-400">JOURNEY.</span>
           </h2>
           <p className="mt-3 max-w-xl text-sm text-zinc-400 sm:text-base">
@@ -32,7 +32,7 @@ export function EducationSection() {
         </motion.div>
 
         {/* Education Timeline Card */}
-        <div className="mt-12 space-y-5">
+        <div className="mt-8 space-y-4 sm:mt-12 sm:space-y-5">
           {portfolioData.education.map((edu) => (
             <motion.div
               key={edu.institution}
@@ -41,12 +41,12 @@ export function EducationSection() {
               whileHover={{ y: -4, scale: 1.008 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ type: "spring", stiffness: 320, damping: 24 }}
-              className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#080c0a] p-6 transition-colors hover:border-emerald-500/45 sm:p-8"
+              className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#080c0a] p-4 transition-colors hover:border-emerald-500/45 sm:p-8"
             >
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
-                <div className="flex items-start gap-4">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 transition-transform group-hover:scale-110">
-                    <GraduationCap className="h-6 w-6" />
+                <div className="flex items-start gap-3 sm:gap-4">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 transition-transform group-hover:scale-110 sm:h-12 sm:w-12">
+                    <GraduationCap className="h-5 w-5 sm:h-6 sm:w-6" />
                   </div>
                   <div>
                     <h3 className="font-display text-xl font-bold text-white sm:text-2xl">
@@ -90,7 +90,7 @@ export function EducationSection() {
               whileHover={{ y: -5, scale: 1.015 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ type: "spring", stiffness: 340, damping: 24, delay: idx * 0.04 }}
-              className="group overflow-hidden rounded-2xl border border-white/10 bg-[#080c0a] p-6 transition-colors hover:border-emerald-500/45"
+              className="group overflow-hidden rounded-2xl border border-white/10 bg-[#080c0a] p-4 transition-colors hover:border-emerald-500/45 sm:p-6"
             >
               {honor.image && (
                 <div className="relative mb-5 aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-black">

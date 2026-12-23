@@ -58,7 +58,7 @@ export function Navbar() {
           <div className="flex flex-1 items-center">
             <a
               href="#home"
-              className="font-display text-lg leading-none font-extrabold tracking-tight text-white transition-colors hover:text-emerald-300 sm:text-xl"
+              className="font-display text-base leading-none font-extrabold tracking-tight text-white transition-colors hover:text-emerald-300 sm:text-lg lg:text-xl"
             >
               Saif El-Islam Adel<span className="text-emerald-400">.</span>
             </a>

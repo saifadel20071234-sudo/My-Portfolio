@@ -11,7 +11,7 @@ function ProjectMockup({ project }: { project: ProjectItem }) {
     <motion.div
       whileHover={{ y: -6, scale: 1.015 }}
       transition={{ type: "spring", stiffness: 320, damping: 24 }}
-      className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#090d0b] p-4 shadow-[0_25px_70px_rgba(0,0,0,0.8)] transition-colors hover:border-emerald-500/40 sm:p-5"
+      className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#090d0b] p-3 shadow-[0_25px_70px_rgba(0,0,0,0.8)] transition-colors hover:border-emerald-500/40 sm:p-5"
     >
       <div className="pointer-events-none absolute -top-20 left-1/2 h-40 w-72 -translate-x-1/2 rounded-full bg-emerald-500/15 blur-[80px]" />
 
@@ -75,7 +75,7 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="relative border-t border-white/10 py-28 sm:py-36"
+      className="relative border-t border-white/10 py-16 sm:py-28 lg:py-36"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Header */}
@@ -88,17 +88,17 @@ export function ProjectsSection() {
           <p className="font-mono text-xs tracking-[0.25em] text-emerald-400 uppercase">
             02 — MY WORK
           </p>
-          <h2 className="mt-3 font-display text-5xl font-black tracking-tight text-white uppercase sm:text-6xl">
+          <h2 className="mt-3 font-display text-3xl font-black tracking-tight text-white uppercase sm:text-5xl lg:text-6xl">
             FEATURED <span className="text-emerald-400">PROJECTS.</span>
           </h2>
-          <p className="mt-3 max-w-2xl text-base text-zinc-400 sm:text-lg">
+          <p className="mt-3 max-w-2xl text-sm text-zinc-400 sm:text-lg">
             A selection of projects that showcase my development journey,
             technical skills, and problem-solving approach.
           </p>
         </motion.div>
 
         {/* Alternating Project Showcases */}
-        <div className="mt-16 space-y-28">
+        <div className="mt-10 space-y-16 sm:mt-16 sm:space-y-24 lg:space-y-28">
           {portfolioData.projects.map((project, index) => {
             const isReversed = index % 2 === 1;
             return (
@@ -108,7 +108,7 @@ export function ProjectsSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.5 }}
-                className="group grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14"
+                className="group grid grid-cols-1 items-center gap-6 sm:gap-10 lg:grid-cols-12 lg:gap-14"
               >
                 {/* Mockup Column */}
                 <div
@@ -132,7 +132,7 @@ export function ProjectsSection() {
                     </span>
                   </div>
 
-                  <h3 className="mt-3 font-display text-4xl font-black tracking-tight text-white sm:text-5xl">
+                  <h3 className="mt-3 font-display text-2xl font-black tracking-tight text-white sm:text-4xl lg:text-5xl">
                     {project.title.replace(/\.$/, "")}
                     <span className="text-emerald-400">.</span>
                   </h3>

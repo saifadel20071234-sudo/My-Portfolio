@@ -7,10 +7,10 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="relative border-t border-white/10 py-28 sm:py-36"
+      className="relative border-t border-white/10 py-16 sm:py-28 lg:py-36"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-0">
+        <div className="grid grid-cols-1 items-center gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-0">
           {/* Left: Stacked Giant Title */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -25,7 +25,7 @@ export function AboutSection() {
                 01 — ABOUT ME
               </p>
             </div>
-            <h2 className="mt-5 font-display text-5xl leading-[0.94] font-black tracking-tight text-white uppercase sm:text-6xl lg:text-7xl">
+            <h2 className="mt-4 font-display text-4xl leading-[0.94] font-black tracking-tight text-white uppercase sm:mt-5 sm:text-6xl lg:text-7xl">
               GET TO
               <br />
               KNOW
@@ -45,7 +45,7 @@ export function AboutSection() {
             <p className="font-mono text-xs font-semibold tracking-[0.25em] text-emerald-400 uppercase">
               WHO I AM
             </p>
-            <h3 className="mt-3 font-display text-3xl leading-tight font-extrabold text-white sm:text-4xl">
+            <h3 className="mt-2.5 font-display text-2xl leading-tight font-extrabold text-white sm:mt-3 sm:text-3xl lg:text-4xl">
               {portfolioData.about.headline}{" "}
               <span className="text-emerald-400">
                 {portfolioData.about.highlight}

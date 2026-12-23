@@ -114,6 +114,7 @@ export const portfolioData = {
     "IoT & Embedded",
     "Tools",
   ] as SkillCategory[],
+  softSkills: [] as { title: string; detail?: string }[],
   skills: [
     { name: "Python", category: "AI & Machine Learning", shortCode: "Py", accent: "#3776AB" },
     { name: "PyTorch", category: "AI & Machine Learning", shortCode: "PT", accent: "#EE4C2C" },

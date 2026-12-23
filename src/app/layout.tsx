@@ -21,9 +21,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Seif El-Islam Adel — AI Engineer & Developer",
+  title: "Saif El-Islam Adel — AI Engineer & Developer",
   description:
-    "Personal portfolio of Seif El-Islam Adel, Artificial Intelligence undergraduate at Kafr El-Sheikh National University (KNU), building Computer Vision, Edge AI, IoT, and Full-Stack systems.",
+    "Personal portfolio of Saif El-Islam Adel, Artificial Intelligence undergraduate at Kafr El-Sheikh National University (KNU), building Computer Vision, Edge AI, IoT, and Full-Stack systems.",
 };
 
 export default function RootLayout({

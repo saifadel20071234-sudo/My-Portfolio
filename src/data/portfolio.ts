@@ -59,10 +59,10 @@ export interface CertificateItem {
 }
 
 export const portfolioData = {
-  brand: "Seif El-Islam Adel.",
-  firstName: "SEIF",
-  fullName: "SEIF EL-ISLAM ADEL",
-  displayName: "SEIF EL-ISLAM",
+  brand: "Saif El-Islam Adel.",
+  firstName: "SAIF",
+  fullName: "SAIF EL-ISLAM ADEL",
+  displayName: "SAIF EL-ISLAM",
   roleBigTitle: "AI ENGINEER",
   roleSubtitle: "AI Engineer & Developer",
   cvUrl: "/Saif-Adel-CV.pdf",
@@ -495,6 +495,7 @@ export const portfolioData = {
       title: "One Million Prompters (Prompt Engineering)",
       issuer: "Dubai Future Foundation",
       date: "2026",
+      image: "/certificates/one-million-prompters.jpg",
       url: "https://lnkd.in/p/eNYzgp38",
     },
   ] as CertificateItem[],

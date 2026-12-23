@@ -60,7 +60,7 @@ export function Navbar() {
               href="#home"
               className="font-display text-lg leading-none font-extrabold tracking-tight text-white transition-colors hover:text-emerald-300 sm:text-xl"
             >
-              Seif El-Islam Adel<span className="text-emerald-400">.</span>
+              Saif El-Islam Adel<span className="text-emerald-400">.</span>
             </a>
           </div>
 

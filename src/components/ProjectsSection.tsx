@@ -75,7 +75,7 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="relative border-t border-white/10 bg-black py-28 sm:py-36"
+      className="relative border-t border-white/10 py-28 sm:py-36"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Header */}

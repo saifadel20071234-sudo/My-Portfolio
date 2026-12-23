@@ -35,7 +35,7 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen flex-col justify-end overflow-hidden bg-black pt-20"
+      className="relative flex min-h-screen flex-col justify-end overflow-hidden pt-20"
     >
       {/* 3D Perspective Green Grid Floor matching reference video */}
       <div className="perspective-grid-floor pointer-events-none absolute inset-x-[-20%] top-[54%] z-0 h-[65vh] opacity-55" />
@@ -63,7 +63,7 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="intro-chrome-text select-none text-center font-display text-[7.5vw] leading-[0.88] font-black tracking-[0.03em] whitespace-nowrap uppercase sm:text-[6.2vw] lg:text-[8.2rem] lg:scale-x-[1.32] lg:scale-y-[1.18]"
+          className="hero-chrome-glint select-none text-center font-display text-[12.5vw] leading-[0.88] font-black tracking-tight uppercase sm:text-[11vw] lg:text-[9.5rem]"
         >
           {portfolioData.roleBigTitle}
         </motion.h2>

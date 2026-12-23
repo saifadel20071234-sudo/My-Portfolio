@@ -7,7 +7,7 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="relative border-t border-white/10 bg-black py-28 sm:py-36"
+      className="relative border-t border-white/10 py-28 sm:py-36"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-0">

@@ -21,7 +21,7 @@ export default function Home() {
         <PreloaderIntro onComplete={() => setIntroComplete(true)} />
       )}
       <Navbar />
-      <main>
+      <main className="relative z-10">
         <HeroSection />
         <AboutSection />
         <ProjectsSection />

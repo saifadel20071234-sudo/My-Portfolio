@@ -42,7 +42,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative border-t border-white/10 bg-black pt-24 pb-12 sm:pt-32"
+      className="relative border-t border-white/10 pt-24 pb-12 sm:pt-32"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Header */}

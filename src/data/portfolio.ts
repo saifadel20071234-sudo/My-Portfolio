@@ -308,13 +308,8 @@ export const portfolioData = {
       ],
       githubUrl:
         "https://github.com/saifadel20071234-sudo/arabic-ir-morphology-4loop",
-      deviceType: "terminal",
-      metricsPreview: [
-        { label: "Dataset", value: "Quran QA 2023 (Task A)" },
-        { label: "Sparse", value: "BM25Okapi (Raw / Norm / Stem / Root)" },
-        { label: "Dense", value: "multilingual-e5-small" },
-        { label: "Fusion", value: "Hybrid Linear & RRF (seed=42)" },
-      ],
+      image: "/projects/arabic-ir-paper.jpg",
+      deviceType: "laptop",
     },
     {
       id: "knu-cert-platform",
@@ -353,13 +348,8 @@ export const portfolioData = {
       ],
       tech: ["Arduino C++", "Ultrasonic", "IR Array", "Servo", "Motor Drivers"],
       githubUrl: "https://github.com/saifadel20071234-sudo",
-      deviceType: "terminal",
-      metricsPreview: [
-        { label: "Radar Sweep", value: "180° Servo + Ultrasonic" },
-        { label: "Navigation", value: "Closed-Loop IR Line Tracking" },
-        { label: "Autonomy", value: "Real-Time Obstacle Avoidance" },
-        { label: "Firmware", value: "Arduino C++ Control Loops" },
-      ],
+      image: "/projects/autonomous-rovers.jpg",
+      deviceType: "laptop",
     },
     {
       id: "namaa",

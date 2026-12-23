@@ -21,25 +21,44 @@ const TIMELINE: { at: number; stage: Stage }[] = [
 ];
 const COMPLETE_AT = 6350;
 
-/** Short chime on ENTER, matching the reference intro's volume cue without an external asset. */
-function playEnterCue() {
+/** Shared Web Audio synthesizer for multi-stage cinematic intro sound effects. */
+function getAudioContext(): AudioContext | null {
   try {
     const AudioContextClass =
       window.AudioContext ||
       (window as unknown as { webkitAudioContext?: typeof AudioContext })
         .webkitAudioContext;
-    if (!AudioContextClass) return;
+    return AudioContextClass ? new AudioContextClass() : null;
+  } catch {
+    return null;
+  }
+}
 
-    const ctx = new AudioContextClass();
+function playEnterCue() {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  try {
     const now = ctx.currentTime;
-    [523.25, 659.25, 783.99].forEach((frequency, index) => {
+    const sub = ctx.createOscillator();
+    const subGain = ctx.createGain();
+    sub.type = "sine";
+    sub.frequency.setValueAtTime(110, now);
+    sub.frequency.exponentialRampToValueAtTime(55, now + 0.35);
+    subGain.gain.setValueAtTime(0.14, now);
+    subGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.4);
+    sub.connect(subGain);
+    subGain.connect(ctx.destination);
+    sub.start(now);
+    sub.stop(now + 0.42);
+
+    [523.25, 659.25, 783.99, 1046.5].forEach((frequency, index) => {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
-      osc.type = "sine";
+      osc.type = "triangle";
       osc.frequency.value = frequency;
-      const start = now + index * 0.09;
+      const start = now + index * 0.07;
       gain.gain.setValueAtTime(0.0001, start);
-      gain.gain.exponentialRampToValueAtTime(0.08, start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.075, start + 0.02);
       gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.55);
       osc.connect(gain);
       gain.connect(ctx.destination);
@@ -48,7 +67,86 @@ function playEnterCue() {
     });
     setTimeout(() => void ctx.close(), 1200);
   } catch {
-    // Audio is a progressive enhancement; ignore blocked or unavailable contexts.
+    // Audio is a progressive enhancement.
+  }
+}
+
+function playStageSound(kind: "slit" | "unfold" | "slam" | "lift") {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  try {
+    const now = ctx.currentTime;
+    if (kind === "slit") {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.35);
+      osc.frequency.exponentialRampToValueAtTime(340, now + 0.9);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.05, now + 0.15);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.95);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 1.0);
+    } else if (kind === "unfold") {
+      [293.66, 440, 587.33].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq * 0.9, now + i * 0.12);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.15, now + 0.9);
+        gain.gain.setValueAtTime(0.0001, now + i * 0.12);
+        gain.gain.exponentialRampToValueAtTime(0.04, now + i * 0.12 + 0.15);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.12);
+        osc.stop(now + 1.15);
+      });
+    } else if (kind === "slam") {
+      const bass = ctx.createOscillator();
+      const bassGain = ctx.createGain();
+      bass.type = "sine";
+      bass.frequency.setValueAtTime(140, now);
+      bass.frequency.exponentialRampToValueAtTime(38, now + 0.45);
+      bassGain.gain.setValueAtTime(0.18, now);
+      bassGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.5);
+      bass.connect(bassGain);
+      bassGain.connect(ctx.destination);
+      bass.start(now);
+      bass.stop(now + 0.55);
+
+      const ping = ctx.createOscillator();
+      const pingGain = ctx.createGain();
+      ping.type = "triangle";
+      ping.frequency.value = 987.77;
+      pingGain.gain.setValueAtTime(0.06, now);
+      pingGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+      ping.connect(pingGain);
+      pingGain.connect(ctx.destination);
+      ping.start(now);
+      ping.stop(now + 0.5);
+    } else if (kind === "lift") {
+      [392.0, 493.88, 587.33, 783.99].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        const start = now + i * 0.05;
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(0.05, start + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.8);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + 0.85);
+      });
+    }
+    setTimeout(() => void ctx.close(), 1500);
+  } catch {
+    // Audio is a progressive enhancement.
   }
 }
 
@@ -75,7 +173,12 @@ export function PreloaderIntro({ onComplete }: PreloaderIntroProps) {
   useEffect(() => {
     if (phase !== "playing") return;
     const timers = TIMELINE.map(({ at, stage: next }) =>
-      setTimeout(() => setStage(next), at)
+      setTimeout(() => {
+        setStage(next);
+        if (next === "slit" || next === "unfold" || next === "slam" || next === "lift") {
+          playStageSound(next);
+        }
+      }, at)
     );
     timers.push(setTimeout(finish, COMPLETE_AT));
     return () => timers.forEach(clearTimeout);
@@ -114,37 +217,87 @@ export function PreloaderIntro({ onComplete }: PreloaderIntroProps) {
           {phase === "enter" && (
             <div className="absolute inset-0 flex flex-col items-center justify-center">
               <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                <div className="h-[340px] w-[340px] rounded-full bg-emerald-500/20 blur-[130px]" />
+                <motion.div
+                  animate={
+                    shouldReduceMotion
+                      ? undefined
+                      : { scale: [1, 1.18, 1], opacity: [0.22, 0.4, 0.22] }
+                  }
+                  transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
+                  className="h-[360px] w-[360px] rounded-full bg-emerald-500/25 blur-[130px]"
+                />
               </div>
 
               <motion.div
                 initial={
                   shouldReduceMotion
                     ? { opacity: 0 }
-                    : { opacity: 0, scale: 0.94 }
+                    : { opacity: 0, scale: 0.92 }
                 }
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.4, ease: "easeOut" }}
+                transition={{ duration: 0.45, ease: "easeOut" }}
                 className="relative z-10 flex flex-col items-center"
               >
-                <motion.button
-                  type="button"
-                  onClick={enter}
-                  whileHover={shouldReduceMotion ? undefined : { scale: 1.07 }}
-                  whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
-                  transition={{ type: "spring", stiffness: 420, damping: 22 }}
-                  className="flex h-[23vh] max-h-[180px] w-[23vh] max-w-[180px] cursor-pointer items-center justify-center rounded-full bg-emerald-400 font-display text-[clamp(11px,1.8vh,16px)] font-extrabold tracking-[0.3em] text-black shadow-[0_0_50px_rgba(52,211,153,0.65)] transition-colors hover:bg-emerald-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300"
-                >
-                  ENTER
-                </motion.button>
+                {/* Orbiting HUD rings + sonar pulse around ENTER */}
+                <div className="relative flex items-center justify-center">
+                  {!shouldReduceMotion && (
+                    <>
+                      <motion.span
+                        animate={{ scale: [1, 1.45], opacity: [0.45, 0] }}
+                        transition={{ duration: 2.2, repeat: Infinity, ease: "easeOut" }}
+                        className="pointer-events-none absolute h-[24vh] max-h-[190px] w-[24vh] max-w-[190px] rounded-full border border-emerald-400/50"
+                      />
+                      <motion.span
+                        animate={{ rotate: 360 }}
+                        transition={{ duration: 14, repeat: Infinity, ease: "linear" }}
+                        className="pointer-events-none absolute h-[28vh] max-h-[225px] w-[28vh] max-w-[225px] rounded-full border border-dashed border-emerald-400/35"
+                      />
+                      <motion.span
+                        animate={{ rotate: -360 }}
+                        transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                        className="pointer-events-none absolute h-[32vh] max-h-[260px] w-[32vh] max-w-[260px] rounded-full border border-white/10 border-t-emerald-400/60"
+                      />
+                    </>
+                  )}
 
-                <div className="mt-[6vh] text-center">
-                  <p className="font-display text-[clamp(14px,2.2vh,20px)] font-bold tracking-wide text-white">
+                  <motion.button
+                    type="button"
+                    onClick={enter}
+                    whileHover={shouldReduceMotion ? undefined : { scale: 1.09 }}
+                    whileTap={shouldReduceMotion ? undefined : { scale: 0.93 }}
+                    animate={
+                      shouldReduceMotion
+                        ? undefined
+                        : {
+                            boxShadow: [
+                              "0 0 40px rgba(52,211,153,0.45)",
+                              "0 0 70px rgba(52,211,153,0.85)",
+                              "0 0 40px rgba(52,211,153,0.45)",
+                            ],
+                          }
+                    }
+                    transition={{
+                      boxShadow: { duration: 2.4, repeat: Infinity, ease: "easeInOut" },
+                      scale: { type: "spring", stiffness: 420, damping: 20 },
+                    }}
+                    className="relative z-10 flex h-[23vh] max-h-[180px] w-[23vh] max-w-[180px] cursor-pointer items-center justify-center rounded-full bg-gradient-to-br from-emerald-300 via-emerald-400 to-teal-400 font-display text-[clamp(12px,1.9vh,17px)] font-black tracking-[0.32em] text-black transition-colors hover:from-emerald-200 hover:to-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300"
+                  >
+                    ENTER
+                  </motion.button>
+                </div>
+
+                <div className="mt-[7vh] flex flex-col items-center gap-3 text-center">
+                  <motion.p
+                    animate={shouldReduceMotion ? undefined : { opacity: [0.8, 1, 0.8] }}
+                    transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+                    className="font-display text-[clamp(16px,2.4vh,22px)] font-extrabold tracking-wide text-white"
+                  >
                     {portfolioData.brand}
-                  </p>
-                  <p className="mt-[4.5vh] text-[clamp(11px,1.7vh,15px)] text-zinc-400">
-                    Turn up your volume for the best experience
-                  </p>
+                  </motion.p>
+                  <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 font-mono text-[clamp(10px,1.4vh,12px)] tracking-wider text-emerald-300">
+                    <span className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
+                    <span>Turn up your volume • Tap ENTER</span>
+                  </div>
                 </div>
               </motion.div>
             </div>

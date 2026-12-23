@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Mail, MessageCircle, Sparkles } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
 import { portfolioData } from "@/data/portfolio";
@@ -30,6 +30,8 @@ const heroSocials = [
 ];
 
 export function HeroSection() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section
       id="home"
@@ -104,14 +106,31 @@ export function HeroSection() {
           </div>
         </motion.div>
 
-        {/* Center: Frameless Cutout Portrait */}
+        {/* Center: Frameless Cutout Portrait with Continuous Living Motion */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.05 }}
           className="order-1 flex justify-center lg:order-2 lg:col-span-4"
         >
-          <div className="relative h-[380px] w-[300px] sm:h-[470px] sm:w-[370px] lg:h-[520px] lg:w-[410px]">
+          <motion.div
+            animate={
+              shouldReduceMotion
+                ? undefined
+                : {
+                    y: [0, -10, 0],
+                    scale: [1, 1.018, 1],
+                    rotate: [0, 0.45, 0, -0.45, 0],
+                  }
+            }
+            transition={{
+              duration: 5.5,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+            whileHover={shouldReduceMotion ? undefined : { scale: 1.035, y: -6 }}
+            className="relative h-[380px] w-[300px] sm:h-[470px] sm:w-[370px] lg:h-[520px] lg:w-[410px]"
+          >
             <Image
               src={portfolioData.portraitUrl}
               alt={`${portfolioData.fullName} — ${portfolioData.roleSubtitle}`}
@@ -121,7 +140,7 @@ export function HeroSection() {
               className="object-contain object-bottom drop-shadow-[0_0_35px_rgba(52,211,153,0.16)]"
             />
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black via-black/75 to-transparent" />
-          </div>
+          </motion.div>
         </motion.div>
 
         {/* Right: Starred Focus Pillars matching video */}

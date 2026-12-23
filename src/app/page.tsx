@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AmbientBackground } from "@/components/AmbientBackground";
 import { PreloaderIntro } from "@/components/PreloaderIntro";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
@@ -15,6 +16,7 @@ export default function Home() {
 
   return (
     <div className="relative min-h-screen bg-[#050706] text-[#f4f7f5]">
+      <AmbientBackground />
       {!introComplete && (
         <PreloaderIntro onComplete={() => setIntroComplete(true)} />
       )}

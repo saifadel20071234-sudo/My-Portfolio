@@ -21,9 +21,16 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://portfoliosaif.vercel.app"),
   title: "Saif El-Islam Adel — AI Engineer & Developer",
   description:
     "Personal portfolio of Saif El-Islam Adel, Artificial Intelligence undergraduate at Kafr El-Sheikh National University (KNU), building Computer Vision, Edge AI, IoT, and Full-Stack systems.",
+  openGraph: {
+    title: "Saif El-Islam Adel — AI Engineer & Developer",
+    description:
+      "AI Engineering, Computer Vision, Edge AI, IoT & Full-Stack Portfolio of Saif El-Islam Adel.",
+    images: [{ url: "/images/sa-logo.jpg", width: 1024, height: 1024, alt: "SA Logo" }],
+  },
 };
 
 export default function RootLayout({

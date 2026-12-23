@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Download, Menu, X } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
@@ -58,9 +59,20 @@ export function Navbar() {
           <div className="flex flex-1 items-center">
             <a
               href="#home"
-              className="font-display text-base leading-none font-extrabold tracking-tight text-white transition-colors hover:text-emerald-300 sm:text-lg lg:text-xl"
+              className="group flex items-center gap-2.5 font-display text-base leading-none font-extrabold tracking-tight text-white transition-colors hover:text-emerald-300 sm:gap-3 sm:text-lg lg:text-xl"
             >
-              Saif El-Islam Adel<span className="text-emerald-400">.</span>
+              <span className="relative h-8 w-8 shrink-0 overflow-hidden rounded-lg border border-emerald-400/40 bg-black shadow-[0_0_14px_rgba(52,211,153,0.22)] transition-transform duration-300 group-hover:scale-105 sm:h-9 sm:w-9">
+                <Image
+                  src="/images/sa-logo.jpg"
+                  alt="SA Logo"
+                  fill
+                  sizes="36px"
+                  className="object-cover"
+                />
+              </span>
+              <span>
+                Saif El-Islam Adel<span className="text-emerald-400">.</span>
+              </span>
             </a>
           </div>
 

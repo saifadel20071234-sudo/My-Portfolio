@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { AmbientBackground } from "@/components/AmbientBackground";
 import { portfolioData } from "@/data/portfolio";
@@ -292,7 +293,16 @@ export function PreloaderIntro({ onComplete }: PreloaderIntroProps) {
                   </motion.button>
                 </div>
 
-                <div className="mt-[7vh] flex flex-col items-center gap-3 text-center">
+                <div className="mt-[6vh] flex flex-col items-center gap-3 text-center">
+                  <div className="relative h-12 w-12 overflow-hidden rounded-xl border border-emerald-400/45 bg-black shadow-[0_0_24px_rgba(52,211,153,0.28)]">
+                    <Image
+                      src="/images/sa-logo.jpg"
+                      alt="SA Logo"
+                      fill
+                      sizes="48px"
+                      className="object-cover"
+                    />
+                  </div>
                   <motion.p
                     animate={shouldReduceMotion ? undefined : { opacity: [0.8, 1, 0.8] }}
                     transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}

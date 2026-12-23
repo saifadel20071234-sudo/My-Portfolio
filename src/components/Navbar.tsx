@@ -53,25 +53,27 @@ export function Navbar() {
             : "bg-transparent"
         }`}
       >
-        <div className="mx-auto mt-10 flex h-18 max-w-7xl items-center justify-between px-5 sm:px-8">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
           {/* Brand */}
-          <a
-            href="#home"
-            className="font-display text-lg font-extrabold tracking-tight text-white transition-colors hover:text-emerald-300 sm:text-xl"
-          >
-            Seif El-Islam Adel<span className="text-emerald-400">.</span>
-          </a>
+          <div className="flex flex-1 items-center">
+            <a
+              href="#home"
+              className="font-display text-lg leading-none font-extrabold tracking-tight text-white transition-colors hover:text-emerald-300 sm:text-xl"
+            >
+              Seif El-Islam Adel<span className="text-emerald-400">.</span>
+            </a>
+          </div>
 
           {/* Desktop Nav */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden items-center gap-8 md:flex"
+            className="hidden items-center justify-center gap-7 md:flex"
           >
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="text-sm font-medium text-zinc-300 transition-colors hover:text-emerald-400"
+                className="text-sm leading-none font-medium text-zinc-300 transition-colors hover:text-emerald-400"
               >
                 {link.label}
               </a>
@@ -79,7 +81,7 @@ export function Navbar() {
           </nav>
 
           {/* Actions */}
-          <div className="flex items-center gap-3">
+          <div className="flex flex-1 items-center justify-end gap-3">
             <motion.button
               type="button"
               onClick={handleCvClick}

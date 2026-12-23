@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Mail, MessageCircle, Sparkles } from "lucide-react";
+import { Mail, MessageCircle, Sparkles } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
 import { portfolioData } from "@/data/portfolio";
 
@@ -41,21 +41,6 @@ export function HeroSection() {
       <div className="perspective-grid-floor pointer-events-none absolute inset-x-[-20%] top-[54%] z-0 h-[65vh] opacity-55" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-44 bg-gradient-to-t from-black via-black/80 to-transparent" />
       <div className="pointer-events-none absolute top-[40%] left-1/2 z-0 h-[440px] w-[440px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-500/18 blur-[150px]" />
-
-      {/* Top-Left VIEW PROJECTS link matching video */}
-      <motion.a
-        href="#projects"
-        initial={{ opacity: 0, y: -8 }}
-        animate={{ opacity: 1, y: 0 }}
-        whileHover={{ x: 4, scale: 1.03 }}
-        whileTap={{ scale: 0.96 }}
-        transition={{ type: "spring", stiffness: 380, damping: 24 }}
-        className="absolute top-20 left-6 z-20 inline-flex items-center gap-2 font-mono text-xs font-medium tracking-[0.22em] text-zinc-200 uppercase transition-colors hover:text-emerald-400 sm:left-12"
-      >
-        <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
-        VIEW PROJECTS
-        <ArrowUpRight className="h-3.5 w-3.5 text-emerald-400" />
-      </motion.a>
 
       {/* Massive 3D Metallic Chrome Text Behind Portrait */}
       <div className="pointer-events-none absolute inset-x-0 top-[34%] z-0 flex justify-center overflow-hidden px-2">

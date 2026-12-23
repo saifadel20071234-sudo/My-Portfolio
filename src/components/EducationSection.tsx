@@ -1,11 +1,58 @@
 "use client";
 
+import { useMemo, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Award, BadgeCheck, GraduationCap } from "lucide-react";
+import {
+  ArrowUpRight,
+  Award,
+  BadgeCheck,
+  Expand,
+  GraduationCap,
+} from "lucide-react";
+import { LightboxItem, LightboxModal } from "@/components/LightboxModal";
 import { portfolioData } from "@/data/portfolio";
 
 export function EducationSection() {
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  const lightboxItems = useMemo<LightboxItem[]>(() => {
+    const items: LightboxItem[] = [];
+    portfolioData.honors.forEach((honor) => {
+      if (honor.image) {
+        items.push({
+          src: honor.image,
+          title: honor.title,
+          subtitle: `${honor.organization} • ${honor.date}`,
+        });
+      }
+      if (honor.gallery) {
+        honor.gallery.forEach((src, i) => {
+          items.push({
+            src,
+            title: `${honor.title} (${i + 1}/${honor.gallery!.length})`,
+            subtitle: `${honor.organization} • ${honor.date}`,
+          });
+        });
+      }
+    });
+    portfolioData.certificates.forEach((cert) => {
+      if (cert.image) {
+        items.push({
+          src: cert.image,
+          title: cert.title,
+          subtitle: `${cert.issuer} • ${cert.date}`,
+          externalUrl: cert.url,
+        });
+      }
+    });
+    return items;
+  }, []);
+
+  const openBySrc = (src: string) => {
+    const idx = lightboxItems.findIndex((item) => item.src === src);
+    if (idx !== -1) setLightboxIndex(idx);
+  };
   return (
     <section
       id="education"
@@ -93,24 +140,34 @@ export function EducationSection() {
               className="group overflow-hidden rounded-2xl border border-white/10 bg-[#080c0a] p-4 transition-colors hover:border-emerald-500/45 sm:p-6"
             >
               {honor.image && (
-                <div className="relative mb-5 aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-black">
+                <button
+                  type="button"
+                  onClick={() => openBySrc(honor.image!)}
+                  className="group/img relative mb-5 block aspect-[16/9] w-full cursor-pointer overflow-hidden rounded-xl border border-white/10 bg-black text-left"
+                >
                   <Image
                     src={honor.image}
                     alt={honor.title}
                     fill
                     sizes="(max-width: 768px) 100vw, 540px"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="object-cover transition-transform duration-500 group-hover/img:scale-105"
                   />
-                </div>
+                  <span className="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-lg border border-white/15 bg-black/75 px-2.5 py-1 font-mono text-[10px] text-zinc-200 opacity-0 backdrop-blur-sm transition-opacity group-hover/img:opacity-100">
+                    <Expand className="h-3 w-3 text-emerald-400" />
+                    Zoom
+                  </span>
+                </button>
               )}
               {honor.gallery && honor.gallery.length > 0 && (
                 <div className="mb-5 grid grid-cols-2 gap-2 sm:grid-cols-3">
                   {honor.gallery.map((src, gIdx) => (
-                    <motion.div
+                    <motion.button
                       key={src}
+                      type="button"
+                      onClick={() => openBySrc(src)}
                       whileHover={{ scale: 1.05, y: -2 }}
                       transition={{ type: "spring", stiffness: 380, damping: 24 }}
-                      className="relative aspect-[4/3] overflow-hidden rounded-lg border border-white/10 bg-black"
+                      className="group/gal relative aspect-[4/3] cursor-pointer overflow-hidden rounded-lg border border-white/10 bg-black"
                     >
                       <Image
                         src={src}
@@ -119,7 +176,10 @@ export function EducationSection() {
                         sizes="(max-width: 768px) 45vw, 180px"
                         className="object-cover object-top"
                       />
-                    </motion.div>
+                      <span className="absolute inset-0 flex items-center justify-center bg-black/35 opacity-0 transition-opacity group-hover/gal:opacity-100">
+                        <Expand className="h-4 w-4 text-emerald-300" />
+                      </span>
+                    </motion.button>
                   ))}
                 </div>
               )}
@@ -152,18 +212,19 @@ export function EducationSection() {
             </p>
             <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {portfolioData.certificates.map((cert) => (
-                <motion.a
+                <motion.div
                   key={cert.title}
-                  href={cert.url || "#"}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   whileHover={{ y: -6, scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   transition={{ type: "spring", stiffness: 360, damping: 24 }}
                   className="group overflow-hidden rounded-2xl border border-white/10 bg-[#080c0a] p-4 transition-colors hover:border-emerald-500/50"
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-white/10 bg-black">
-                    {cert.image ? (
+                  {cert.image ? (
+                    <button
+                      type="button"
+                      onClick={() => openBySrc(cert.image!)}
+                      className="relative block aspect-[4/3] w-full cursor-pointer overflow-hidden rounded-xl border border-white/10 bg-black"
+                    >
                       <Image
                         src={cert.image}
                         alt={cert.title}
@@ -171,15 +232,21 @@ export function EducationSection() {
                         sizes="(max-width: 768px) 100vw, 360px"
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                       />
-                    ) : (
+                      <span className="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-lg border border-white/15 bg-black/75 px-2.5 py-1 font-mono text-[10px] text-zinc-200 opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
+                        <Expand className="h-3 w-3 text-emerald-400" />
+                        Preview
+                      </span>
+                    </button>
+                  ) : (
+                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-white/10 bg-black">
                       <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-emerald-500/15 via-[#070b09] to-black p-6 text-center">
                         <BadgeCheck className="h-12 w-12 text-emerald-400 transition-transform duration-500 group-hover:scale-110" />
                         <span className="font-mono text-xs tracking-widest text-emerald-300 uppercase">
                           Verified Credential
                         </span>
                       </div>
-                    )}
-                  </div>
+                    </div>
+                  )}
                   <div className="mt-4 flex items-start justify-between gap-2">
                     <div>
                       <div className="flex items-center gap-1.5 font-mono text-[11px] text-emerald-400">
@@ -192,14 +259,31 @@ export function EducationSection() {
                         {cert.title}
                       </h4>
                     </div>
-                    <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-emerald-400" />
+                    {cert.url && cert.url !== "#" && (
+                      <a
+                        href={cert.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Verify ${cert.title}`}
+                        className="mt-1 shrink-0 text-zinc-400 transition-transform hover:translate-x-0.5 hover:-translate-y-0.5 hover:text-emerald-400"
+                      >
+                        <ArrowUpRight className="h-4 w-4" />
+                      </a>
+                    )}
                   </div>
-                </motion.a>
+                </motion.div>
               ))}
             </div>
           </div>
         )}
       </div>
+
+      <LightboxModal
+        items={lightboxItems}
+        activeIndex={lightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+        onSelect={setLightboxIndex}
+      />
     </section>
   );
 }

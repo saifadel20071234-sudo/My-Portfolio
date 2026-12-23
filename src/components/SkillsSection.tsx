@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Cpu, Users, ChevronRight, Sparkles } from "lucide-react";
+import { SpotlightCard } from "@/components/SpotlightCard";
 import { portfolioData, SkillCategory } from "@/data/portfolio";
 
 type SkillBranch = "technical" | "soft";
@@ -212,20 +213,24 @@ export function SkillsSection() {
                             stiffness: 360,
                             damping: 24,
                           }}
-                          className="group flex cursor-pointer flex-col items-center justify-center gap-2.5 rounded-xl border border-white/10 bg-[#090d0b] px-3 py-4 text-center transition-colors hover:border-emerald-500/50 hover:bg-[#0e1511]"
                         >
-                          <div
-                            className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-black font-mono text-xs font-bold tracking-wider transition-transform group-hover:scale-110"
-                            style={{
-                              color: skill.accent,
-                              boxShadow: `0 0 18px ${skill.accent}22`,
-                            }}
+                          <SpotlightCard
+                            enableTilt={false}
+                            className="group flex h-full cursor-pointer flex-col items-center justify-center gap-2.5 rounded-xl border border-white/10 bg-[#090d0b] px-3 py-4 text-center transition-colors hover:border-emerald-500/50 hover:bg-[#0e1511]"
                           >
-                            {skill.shortCode}
-                          </div>
-                          <p className="text-[11px] font-medium text-zinc-300 group-hover:text-white">
-                            {skill.name}
-                          </p>
+                            <div
+                              className="mx-auto flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-black font-mono text-xs font-bold tracking-wider transition-transform group-hover:scale-110"
+                              style={{
+                                color: skill.accent,
+                                boxShadow: `0 0 18px ${skill.accent}22`,
+                              }}
+                            >
+                              {skill.shortCode}
+                            </div>
+                            <p className="mt-2.5 text-[11px] font-medium text-zinc-300 group-hover:text-white">
+                              {skill.name}
+                            </p>
+                          </SpotlightCard>
                         </motion.div>
                       ))}
                     </div>
@@ -250,16 +255,17 @@ export function SkillsSection() {
                         <motion.div
                           key={item.title}
                           whileHover={{ y: -4, scale: 1.02 }}
-                          className="rounded-xl border border-white/10 bg-[#090d0b] p-5 text-left"
                         >
-                          <h4 className="font-display text-sm font-bold text-white">
-                            {item.title}
-                          </h4>
-                          {item.detail && (
-                            <p className="mt-1.5 text-xs text-zinc-400">
-                              {item.detail}
-                            </p>
-                          )}
+                          <SpotlightCard className="h-full rounded-xl border border-white/10 bg-[#090d0b] p-5 text-left transition-colors hover:border-emerald-500/45">
+                            <h4 className="font-display text-sm font-bold text-white">
+                              {item.title}
+                            </h4>
+                            {item.detail && (
+                              <p className="mt-1.5 text-xs text-zinc-400">
+                                {item.detail}
+                              </p>
+                            )}
+                          </SpotlightCard>
                         </motion.div>
                       ))}
                     </div>

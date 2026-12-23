@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import { Download, Menu, X } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 
@@ -19,11 +19,43 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [cvToast, setCvToast] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("#home");
+
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const sectionIds = navLinks.map((l) => l.href.replace("#", ""));
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length > 0) {
+          setActiveSection(`#${visible[0].target.id}`);
+        }
+      },
+      { rootMargin: "-35% 0px -45% 0px", threshold: [0.1, 0.25, 0.5] }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
   }, []);
 
   const handleCvClick = () => {
@@ -54,6 +86,12 @@ export function Navbar() {
             : "bg-transparent"
         }`}
       >
+        {/* Top Scroll Progress Bar */}
+        <motion.div
+          style={{ scaleX }}
+          aria-hidden="true"
+          className="h-[2px] w-full origin-left bg-gradient-to-r from-emerald-500 via-teal-300 to-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.75)]"
+        />
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
           {/* Brand */}
           <div className="flex flex-1 items-center">
@@ -81,15 +119,29 @@ export function Navbar() {
             aria-label="Primary Navigation"
             className="hidden items-center justify-center gap-7 md:flex"
           >
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-sm leading-none font-medium text-zinc-300 transition-colors hover:text-emerald-400"
-              >
-                {link.label}
-              </a>
-            ))}
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.href;
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className={`relative py-1 text-sm leading-none font-medium transition-colors ${
+                    isActive
+                      ? "text-emerald-400"
+                      : "text-zinc-300 hover:text-emerald-400"
+                  }`}
+                >
+                  {link.label}
+                  {isActive && (
+                    <motion.span
+                      layoutId="active-nav-indicator"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      className="absolute right-0 -bottom-1 left-0 h-[2px] rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"
+                    />
+                  )}
+                </a>
+              );
+            })}
           </nav>
 
           {/* Actions */}

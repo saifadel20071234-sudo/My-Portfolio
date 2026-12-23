@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Globe, Terminal } from "lucide-react";
 import { GithubIcon } from "@/components/BrandIcons";
+import { SpotlightCard } from "@/components/SpotlightCard";
 import { portfolioData, ProjectItem } from "@/data/portfolio";
 
 function ProjectMockup({ project }: { project: ProjectItem }) {
@@ -11,8 +12,8 @@ function ProjectMockup({ project }: { project: ProjectItem }) {
     <motion.div
       whileHover={{ y: -6, scale: 1.015 }}
       transition={{ type: "spring", stiffness: 320, damping: 24 }}
-      className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#090d0b] p-3 shadow-[0_25px_70px_rgba(0,0,0,0.8)] transition-colors hover:border-emerald-500/40 sm:p-5"
     >
+      <SpotlightCard className="rounded-2xl border border-white/10 bg-[#090d0b] p-3 shadow-[0_25px_70px_rgba(0,0,0,0.8)] transition-colors hover:border-emerald-500/40 sm:p-5">
       <div className="pointer-events-none absolute -top-20 left-1/2 h-40 w-72 -translate-x-1/2 rounded-full bg-emerald-500/15 blur-[80px]" />
 
       {project.deviceType === "terminal" && project.metricsPreview ? (
@@ -67,6 +68,7 @@ function ProjectMockup({ project }: { project: ProjectItem }) {
           {project.categoryLabel}
         </span>
       </div>
+      </SpotlightCard>
     </motion.div>
   );
 }

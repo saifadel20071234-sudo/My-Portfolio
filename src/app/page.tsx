@@ -5,6 +5,7 @@ import { AmbientBackground } from "@/components/AmbientBackground";
 import { PreloaderIntro } from "@/components/PreloaderIntro";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
+import { ImpactMetricsStrip } from "@/components/ImpactMetricsStrip";
 import { AboutSection } from "@/components/AboutSection";
 import { SkillsSection } from "@/components/SkillsSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
@@ -23,6 +24,7 @@ export default function Home() {
       <Navbar />
       <main className="relative z-10">
         <HeroSection />
+        <ImpactMetricsStrip />
         <AboutSection />
         <ProjectsSection />
         <SkillsSection />

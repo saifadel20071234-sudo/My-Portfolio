@@ -157,7 +157,6 @@ export function PreloaderIntro({ onComplete }: PreloaderIntroProps) {
 
   const finish = () => {
     setPhase("done");
-    onComplete();
   };
 
   const enter = () => {
@@ -205,12 +204,17 @@ export function PreloaderIntro({ onComplete }: PreloaderIntroProps) {
   );
 
   return (
-    <AnimatePresence>
+    <AnimatePresence onExitComplete={onComplete}>
       {phase !== "done" && (
         <motion.div
           key="preloader"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.6, ease: "easeOut" } }}
+          exit={{
+            opacity: 0,
+            scale: 1.02,
+            filter: "blur(6px)",
+            transition: { duration: 0.85, ease: [0.16, 1, 0.3, 1] },
+          }}
           className="fixed inset-0 z-50 overflow-hidden bg-black select-none"
           aria-hidden={phase === "playing"}
         >

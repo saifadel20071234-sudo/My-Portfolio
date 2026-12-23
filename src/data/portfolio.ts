@@ -114,7 +114,43 @@ export const portfolioData = {
     "IoT & Embedded",
     "Tools",
   ] as SkillCategory[],
-  softSkills: [] as { title: string; detail?: string }[],
+  softSkills: [
+    {
+      title: "Leadership & Team Management",
+      detail:
+        "Consistent Team Leader (NovAI 5-member & VENOM 6-member teams), Batch/Cohort Leader, and Head of Organization for major KNU conferences and freshmen orientation.",
+    },
+    {
+      title: "Initiative & Problem-Solving",
+      detail:
+        "Proactively reached out to university officials and architected the KNU Certification Platform to eliminate delays and enable cryptographic QR verification.",
+    },
+    {
+      title: "Teamwork & Collaboration",
+      detail:
+        "Collaborated effectively across multidisciplinary engineering teams in PowerStep Grid, VENOM, and multiple co-architected university platforms.",
+    },
+    {
+      title: "Coordination & Task Delegation",
+      detail:
+        "Delegated specialized tracks in VENOM (data, ML, IR search, backend, PWA frontend, triage logic) and led end-to-end system integration in PowerStep Grid.",
+    },
+    {
+      title: "Event Organization & Logistics",
+      detail:
+        "Co-organized two major KNU conferences (AI in Emergency Management & Digital Finance) in the presence of University Leadership, plus Freshmen Orientation 2026.",
+    },
+    {
+      title: "Adaptability & Fast Learning",
+      detail:
+        "Rapidly mastered AI-augmented workflows (Google Antigravity & OpenCode) to ship full-stack PWAs, Computer Vision, and IoT dashboards by Year 2.",
+    },
+    {
+      title: "Resilience Under Pressure",
+      detail:
+        "Competed under high-stakes national hackathon conditions at RoboDam 2026 against 45 university teams and secured 2nd Place Nationwide in the IoT Track.",
+    },
+  ] as { title: string; detail?: string }[],
   skills: [
     { name: "Python", category: "AI & Machine Learning", shortCode: "Py", accent: "#3776AB" },
     { name: "PyTorch", category: "AI & Machine Learning", shortCode: "PT", accent: "#EE4C2C" },

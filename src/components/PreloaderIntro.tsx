@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { AmbientBackground } from "@/components/AmbientBackground";
 import { portfolioData } from "@/data/portfolio";
 
 interface PreloaderIntroProps {
@@ -215,9 +216,10 @@ export function PreloaderIntro({ onComplete }: PreloaderIntroProps) {
             filter: "blur(6px)",
             transition: { duration: 0.85, ease: [0.16, 1, 0.3, 1] },
           }}
-          className="fixed inset-0 z-50 overflow-hidden bg-black select-none"
+          className="fixed inset-0 z-50 overflow-hidden bg-[#050706] select-none"
           aria-hidden={phase === "playing"}
         >
+          <AmbientBackground />
           {phase === "enter" && (
             <div className="absolute inset-0 flex flex-col items-center justify-center">
               <div className="pointer-events-none absolute inset-0 flex items-center justify-center">

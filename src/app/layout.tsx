@@ -29,7 +29,6 @@ export const metadata: Metadata = {
     title: "Saif El-Islam Adel — AI Engineer & Developer",
     description:
       "AI Engineering, Computer Vision, Edge AI, IoT & Full-Stack Portfolio of Saif El-Islam Adel.",
-    images: [{ url: "/images/sa-logo.jpg", width: 1024, height: 1024, alt: "SA Logo" }],
   },
 };
 

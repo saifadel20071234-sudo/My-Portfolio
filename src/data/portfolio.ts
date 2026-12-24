@@ -89,6 +89,7 @@ export const portfolioData = {
     paragraphs: [
       "I'm a 2nd-year Artificial Intelligence student at Kafr El-Sheikh National University (KNU) with a 3.0/4.0 GPA and a proven record of national engineering competition success — including 2nd Place Nationwide in IoT at RoboDam 2026 out of 45 university teams.",
       "I bridge physical hardware, Data Analysis, AI Automation workflows, and rapid Vibe Coding with modern software architectures: from Piezoelectric energy harvesting, Wi-Fi CSI sensing, and ONNX Edge Robotics to Arabic NLP research, multi-agent AI systems, and Full-Stack Next.js & FastAPI applications.",
+      "Beyond engineering, I have completed the full memorization of the Holy Quran (Hafiz, Hafs 'an 'Asim) — an achievement that anchors my discipline, sharp memory, ethical integrity, and deep focus in every team I lead.",
     ],
     cards: [
       {
@@ -120,6 +121,11 @@ export const portfolioData = {
       title: "Leadership & Team Management",
       detail:
         "Consistent Team Leader (NovAI 5-member & VENOM 6-member teams), Batch/Cohort Leader, and Head of Organization for major KNU conferences and freshmen orientation.",
+    },
+    {
+      title: "Discipline, Focus & Memory (Quran Hafiz)",
+      detail:
+        "Completed full memorization of the Holy Quran (Hafiz, Hafs 'an 'Asim) and earned 3rd Place in the Dar Al-Imam Hamza Competition — cultivating deep focus, long-term commitment, and precision.",
     },
     {
       title: "Initiative & Problem-Solving",
@@ -219,7 +225,7 @@ export const portfolioData = {
         "OpenCV",
       ],
       githubUrl: "https://github.com/saifadel20071234-sudo/PowerStep_New",
-      image: "/projects/robodam.jpg",
+      image: "/projects/robodam-top.jpg",
       deviceType: "laptop",
     },
     {
@@ -523,6 +529,24 @@ export const portfolioData = {
       image: "/certificates/robodam-2026-cert.jpg",
     },
     {
+      title: "ROBODAM 2026 Competition — Certificate of Appreciation",
+      issuer: "Damanhour University • Faculty of Computers & Information",
+      date: "2026",
+      image: "/certificates/robodam-attendance-2026.jpg",
+    },
+    {
+      title: "University Student Chess Championship — Organizing Committee",
+      issuer: "Kafr El-Sheikh National University (KNU)",
+      date: "2026",
+      image: "/certificates/knu-chess-2026.jpg",
+    },
+    {
+      title: "National Financial Literacy Program — Organization Recognition",
+      issuer: "Kafr El-Sheikh National University (KNU) • Youth Care",
+      date: "2026",
+      image: "/certificates/knu-financial-literacy-2026.jpg",
+    },
+    {
       title: "Introduction to Python",
       issuer: "Mahara Tech (ITI)",
       date: "2026",
@@ -535,6 +559,18 @@ export const portfolioData = {
       date: "2026",
       image: "/certificates/one-million-prompters.jpg",
       url: "https://lnkd.in/p/eNYzgp38",
+    },
+    {
+      title: "Complete Memorization of the Holy Quran (Hafs 'an 'Asim)",
+      issuer: "Certificate of Excellence — Sheikh Amir Amer",
+      date: "Honor",
+      image: "/certificates/quran-hafiz.jpg",
+    },
+    {
+      title: "3rd Place — Dar Al-Imam Hamza Holy Quran Competition",
+      issuer: "Dar Al-Imam Hamza • Sheikh Amir Amer",
+      date: "Honor",
+      image: "/certificates/quran-competition-3rd.jpg",
     },
   ] as CertificateItem[],
 };

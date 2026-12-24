@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Image from "next/image";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import { Download, Menu, X } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
@@ -35,27 +34,43 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    const sectionIds = navLinks.map((l) => l.href.replace("#", ""));
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
+    let rafId = 0;
 
-    if (elements.length === 0) return;
+    const updateActiveSection = () => {
+      const scrollBottom = window.innerHeight + window.scrollY;
+      const docHeight = document.documentElement.scrollHeight;
+      if (scrollBottom >= docHeight - 80) {
+        setActiveSection("#contact");
+        return;
+      }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible.length > 0) {
-          setActiveSection(`#${visible[0].target.id}`);
+      const triggerY = window.innerHeight * 0.32;
+      let current = "#home";
+
+      for (const link of navLinks) {
+        const el = document.getElementById(link.href.slice(1));
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= triggerY) {
+          current = link.href;
         }
-      },
-      { rootMargin: "-35% 0px -45% 0px", threshold: [0.1, 0.25, 0.5] }
-    );
+      }
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+      setActiveSection(current);
+    };
+
+    const onScrollOrResize = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(updateActiveSection);
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onScrollOrResize, { passive: true });
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScrollOrResize);
+      window.removeEventListener("resize", onScrollOrResize);
+    };
   }, []);
 
   const handleCvClick = () => {
@@ -97,20 +112,9 @@ export function Navbar() {
           <div className="flex flex-1 items-center">
             <a
               href="#home"
-              className="group flex items-center gap-2.5 font-display text-base leading-none font-extrabold tracking-tight text-white transition-colors hover:text-emerald-300 sm:gap-3 sm:text-lg lg:text-xl"
+              className="font-display text-base leading-none font-extrabold tracking-tight text-white transition-colors hover:text-emerald-300 sm:text-lg lg:text-xl"
             >
-              <span className="relative h-8 w-8 shrink-0 overflow-hidden rounded-lg border border-emerald-400/40 bg-black shadow-[0_0_14px_rgba(52,211,153,0.22)] transition-transform duration-300 group-hover:scale-105 sm:h-9 sm:w-9">
-                <Image
-                  src="/images/sa-logo.jpg"
-                  alt="SA Logo"
-                  fill
-                  sizes="36px"
-                  className="object-cover"
-                />
-              </span>
-              <span>
-                Saif El-Islam Adel<span className="text-emerald-400">.</span>
-              </span>
+              Saif El-Islam Adel<span className="text-emerald-400">.</span>
             </a>
           </div>
 

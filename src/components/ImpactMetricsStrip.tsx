@@ -3,13 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { SpotlightCard } from "@/components/SpotlightCard";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface MetricItem {
   target: number;
-  prefix?: string;
   suffix: string;
   label: string;
+  labelAr: string;
   sublabel: string;
+  sublabelAr: string;
 }
 
 const IMPACT_METRICS: MetricItem[] = [
@@ -17,25 +19,33 @@ const IMPACT_METRICS: MetricItem[] = [
     target: 10,
     suffix: "+",
     label: "AI, IoT & Full-Stack Projects",
+    labelAr: "مشروع ذكاء اصطناعي وويب و IoT",
     sublabel: "Production & Research Builds",
+    sublabelAr: "أنظمة إنتاجية وأبحاث تطبيقية",
   },
   {
     target: 2,
     suffix: "nd / 45",
     label: "Teams Nationwide",
+    labelAr: "على مستوى الجمهورية (المركز الثاني)",
     sublabel: "RoboDam 2026 — IoT Track",
+    sublabelAr: "مسابقة RoboDam 2026 — مسار IoT",
   },
   {
     target: 500,
     suffix: "+",
     label: "Hours Intensive AI Diploma",
+    labelAr: "ساعة تدريب دبلومة الذكاء الاصطناعي",
     sublabel: "Instant Academy (Near Completion)",
+    sublabelAr: "أكاديمية إنستانت (قريبة من الإتمام)",
   },
   {
     target: 2,
     suffix: "+",
     label: "University Conferences Led",
+    labelAr: "مؤتمرات جامعية كبرى",
     sublabel: "KNU Flagship Events & Orientation",
+    sublabelAr: "تنظيم فعاليات KNU واستقبال الدفعات",
   },
 ];
 
@@ -76,20 +86,21 @@ function AnimatedCounter({
   }, [active, target, shouldReduceMotion]);
 
   return (
-    <span className="font-display text-3xl font-black tracking-tight text-white sm:text-4xl">
+    <bdi dir="ltr" className="font-display text-3xl font-black tracking-tight text-white sm:text-4xl">
       {value}
       <span className="text-emerald-400">{suffix}</span>
-    </span>
+    </bdi>
   );
 }
 
 export function ImpactMetricsStrip() {
+  const { isArabic } = useLanguage();
   const containerRef = useRef<HTMLDivElement>(null);
   const inView = useInView(containerRef, { once: true, margin: "-60px" });
 
   return (
     <section
-      aria-label="Key Impact Metrics"
+      aria-label={isArabic ? "أبرز الأرقام والإنجازات" : "Key Impact Metrics"}
       className="relative border-t border-white/10 py-10 sm:py-12"
     >
       <div ref={containerRef} className="mx-auto max-w-7xl px-5 sm:px-8">
@@ -109,10 +120,10 @@ export function ImpactMetricsStrip() {
                   active={inView}
                 />
                 <p className="mt-2 font-display text-xs font-bold text-zinc-100 sm:text-sm">
-                  {metric.label}
+                  {isArabic ? metric.labelAr : metric.label}
                 </p>
                 <p className="mt-1 font-mono text-[10px] text-zinc-500 sm:text-[11px]">
-                  {metric.sublabel}
+                  {isArabic ? metric.sublabelAr : metric.sublabel}
                 </p>
               </SpotlightCard>
             </motion.div>

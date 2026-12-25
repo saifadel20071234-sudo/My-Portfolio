@@ -2,9 +2,14 @@
 
 import { motion } from "framer-motion";
 import { SpotlightCard } from "@/components/SpotlightCard";
+import { useLanguage } from "@/context/LanguageContext";
 import { portfolioData } from "@/data/portfolio";
+import { portfolioDataAr } from "@/data/portfolioAr";
 
 export function AboutSection() {
+  const { isArabic } = useLanguage();
+  const about = isArabic ? portfolioDataAr.about : portfolioData.about;
+
   return (
     <section
       id="about"
@@ -18,20 +23,30 @@ export function AboutSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.45 }}
-            className="lg:col-span-5 lg:pr-12"
+            className="lg:col-span-5 lg:pe-12"
           >
             <div className="flex items-center gap-3">
               <span className="h-px w-8 bg-white/25" />
               <p className="font-mono text-xs tracking-[0.25em] text-emerald-400 uppercase">
-                01 — ABOUT ME
+                {isArabic ? "01 — نبذة عني" : "01 — ABOUT ME"}
               </p>
             </div>
             <h2 className="mt-4 font-display text-4xl leading-[0.94] font-black tracking-tight text-white uppercase sm:mt-5 sm:text-6xl lg:text-7xl">
-              GET TO
-              <br />
-              KNOW
-              <br />
-              <span className="text-emerald-400">ME.</span>
+              {isArabic ? (
+                <>
+                  تعرّف
+                  <br />
+                  <span className="text-emerald-400">عليّ.</span>
+                </>
+              ) : (
+                <>
+                  GET TO
+                  <br />
+                  KNOW
+                  <br />
+                  <span className="text-emerald-400">ME.</span>
+                </>
+              )}
             </h2>
           </motion.div>
 
@@ -41,26 +56,24 @@ export function AboutSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.45, delay: 0.08 }}
-            className="lg:col-span-7 lg:border-l lg:border-white/10 lg:pl-14"
+            className="lg:col-span-7 lg:border-s lg:border-white/10 lg:ps-14"
           >
             <p className="font-mono text-xs font-semibold tracking-[0.25em] text-emerald-400 uppercase">
-              WHO I AM
+              {isArabic ? "من أنا" : "WHO I AM"}
             </p>
             <h3 className="mt-2.5 font-display text-2xl leading-tight font-extrabold text-white sm:mt-3 sm:text-3xl lg:text-4xl">
-              {portfolioData.about.headline}{" "}
-              <span className="text-emerald-400">
-                {portfolioData.about.highlight}
-              </span>
+              {about.headline}{" "}
+              <span className="text-emerald-400">{about.highlight}</span>
             </h3>
 
             <div className="mt-6 space-y-4 text-base leading-relaxed text-zinc-300 sm:text-lg">
-              {portfolioData.about.paragraphs.map((p, idx) => (
+              {about.paragraphs.map((p, idx) => (
                 <p key={idx}>{p}</p>
               ))}
             </div>
 
             <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
-              {portfolioData.about.cards.map((card) => (
+              {about.cards.map((card) => (
                 <motion.div
                   key={card.index}
                   whileHover={{ y: -6, scale: 1.02 }}
@@ -72,7 +85,7 @@ export function AboutSection() {
                       <span>{card.index}</span>
                       <span className="h-px w-4 bg-white/20" />
                       <span className="text-[10px] tracking-widest text-zinc-500">
-                        SERVICE
+                        {isArabic ? "تخصص" : "SERVICE"}
                       </span>
                     </div>
                     <h4 className="mt-3 font-display text-sm font-extrabold tracking-wide text-white">

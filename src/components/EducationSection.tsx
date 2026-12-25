@@ -11,14 +11,24 @@ import {
   GraduationCap,
 } from "lucide-react";
 import { LightboxItem, LightboxModal } from "@/components/LightboxModal";
+import { useLanguage } from "@/context/LanguageContext";
 import { portfolioData } from "@/data/portfolio";
+import { portfolioDataAr } from "@/data/portfolioAr";
 
 export function EducationSection() {
+  const { isArabic } = useLanguage();
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const educationList = isArabic
+    ? portfolioDataAr.education
+    : portfolioData.education;
+  const honorsList = isArabic ? portfolioDataAr.honors : portfolioData.honors;
+  const certificatesList = isArabic
+    ? portfolioDataAr.certificates
+    : portfolioData.certificates;
 
   const lightboxItems = useMemo<LightboxItem[]>(() => {
     const items: LightboxItem[] = [];
-    portfolioData.honors.forEach((honor) => {
+    honorsList.forEach((honor) => {
       if (honor.image) {
         items.push({
           src: honor.image,
@@ -36,7 +46,7 @@ export function EducationSection() {
         });
       }
     });
-    portfolioData.certificates.forEach((cert) => {
+    certificatesList.forEach((cert) => {
       if (cert.image) {
         items.push({
           src: cert.image,
@@ -47,7 +57,7 @@ export function EducationSection() {
       }
     });
     return items;
-  }, []);
+  }, [honorsList, certificatesList]);
 
   const openBySrc = (src: string) => {
     const idx = lightboxItems.findIndex((item) => item.src === src);
@@ -67,20 +77,31 @@ export function EducationSection() {
           transition={{ duration: 0.45 }}
         >
           <p className="font-mono text-xs tracking-[0.25em] text-emerald-400 uppercase">
-            04 — EDUCATION, HONORS &amp; CERTIFICATES
+            {isArabic
+              ? "04 — التعليم والجوائز والشهادات"
+              : "04 — EDUCATION, HONORS & CERTIFICATES"}
           </p>
           <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white uppercase sm:text-4xl lg:text-5xl">
-            MY ACADEMIC <span className="text-emerald-400">JOURNEY.</span>
+            {isArabic ? (
+              <>
+                مسيرتي <span className="text-emerald-400">الأكاديمية.</span>
+              </>
+            ) : (
+              <>
+                MY ACADEMIC <span className="text-emerald-400">JOURNEY.</span>
+              </>
+            )}
           </h2>
           <p className="mt-3 max-w-xl text-sm text-zinc-400 sm:text-base">
-            Academic foundation, national competition awards, leadership, and
-            verified technical certificates.
+            {isArabic
+              ? "التأسيس الأكاديمي، الجوائز القومية، القيادة الطلابية، والشهادات الموثقة."
+              : "Academic foundation, national competition awards, leadership, and verified technical certificates."}
           </p>
         </motion.div>
 
         {/* Education Timeline Card */}
         <div className="mt-8 space-y-4 sm:mt-12 sm:space-y-5">
-          {portfolioData.education.map((edu) => (
+          {educationList.map((edu) => (
             <motion.div
               key={edu.institution}
               initial={{ opacity: 0, y: 20 }}
@@ -111,7 +132,9 @@ export function EducationSection() {
                     </p>
                     {edu.coursework && (
                       <p className="mt-2.5 max-w-3xl font-mono text-[11px] leading-relaxed text-zinc-500">
-                        <span className="text-emerald-400/90">Coursework:</span>{" "}
+                        <span className="text-emerald-400/90">
+                          {isArabic ? "المقررات والتدريب:" : "Coursework:"}
+                        </span>{" "}
                         {edu.coursework}
                       </p>
                     )}
@@ -129,7 +152,7 @@ export function EducationSection() {
 
         {/* Honors & Leadership Grid */}
         <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
-          {portfolioData.honors.map((honor, idx) => (
+          {honorsList.map((honor, idx) => (
             <motion.div
               key={honor.title}
               initial={{ opacity: 0, y: 20 }}
@@ -205,13 +228,13 @@ export function EducationSection() {
         </div>
 
         {/* Verified Certificates Grid */}
-        {portfolioData.certificates.length > 0 && (
+        {certificatesList.length > 0 && (
           <div className="mt-10">
             <p className="font-mono text-xs tracking-[0.22em] text-emerald-400 uppercase">
-              Verified Certificates
+              {isArabic ? "الشهادات والتكريمات الموثقة" : "Verified Certificates"}
             </p>
             <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {portfolioData.certificates.map((cert) => (
+              {certificatesList.map((cert) => (
                 <motion.div
                   key={cert.title}
                   whileHover={{ y: -6, scale: 1.02 }}

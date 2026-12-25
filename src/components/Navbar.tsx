@@ -2,19 +2,22 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
-import { Download, Menu, X } from "lucide-react";
+import { Download, Languages, Menu, X } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 import { portfolioData } from "@/data/portfolio";
+import { portfolioDataAr } from "@/data/portfolioAr";
 
 const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
-  { label: "Skills", href: "#skills" },
-  { label: "Education", href: "#education" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", labelAr: "الرئيسية", href: "#home" },
+  { label: "About", labelAr: "عني", href: "#about" },
+  { label: "Projects", labelAr: "المشاريع", href: "#projects" },
+  { label: "Skills", labelAr: "المهارات", href: "#skills" },
+  { label: "Education", labelAr: "التعليم", href: "#education" },
+  { label: "Contact", labelAr: "تواصل", href: "#contact" },
 ];
 
 export function Navbar() {
+  const { isArabic, toggleLang } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [cvToast, setCvToast] = useState(false);
@@ -114,7 +117,8 @@ export function Navbar() {
               href="#home"
               className="font-display text-base leading-none font-extrabold tracking-tight text-white transition-colors hover:text-emerald-300 sm:text-lg lg:text-xl"
             >
-              Saif El-Islam Adel<span className="text-emerald-400">.</span>
+              {isArabic ? portfolioDataAr.brand.replace(/\.$/, "") : "Saif El-Islam Adel"}
+              <span className="text-emerald-400">.</span>
             </a>
           </div>
 
@@ -135,7 +139,7 @@ export function Navbar() {
                       : "text-zinc-300 hover:text-emerald-400"
                   }`}
                 >
-                  {link.label}
+                  {isArabic ? link.labelAr : link.label}
                   {isActive && (
                     <motion.span
                       layoutId="active-nav-indicator"
@@ -149,7 +153,19 @@ export function Navbar() {
           </nav>
 
           {/* Actions */}
-          <div className="flex flex-1 items-center justify-end gap-3">
+          <div className="flex flex-1 items-center justify-end gap-2.5 sm:gap-3">
+            <motion.button
+              type="button"
+              onClick={toggleLang}
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.95 }}
+              aria-label={isArabic ? "Switch to English" : "التحويل إلى العربية"}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/12 px-3 py-1.5 font-mono text-xs font-bold text-emerald-300 transition-colors hover:border-emerald-400 hover:bg-emerald-400 hover:text-black sm:px-3.5 sm:py-2"
+            >
+              <Languages className="h-3.5 w-3.5" />
+              <span>{isArabic ? "EN" : "عربي"}</span>
+            </motion.button>
+
             <motion.button
               type="button"
               onClick={handleCvClick}
@@ -158,7 +174,7 @@ export function Navbar() {
               className="hidden cursor-pointer items-center gap-2.5 rounded-full border border-white/15 bg-[#0b100e] px-4 py-2 text-xs font-semibold text-white transition-colors hover:border-emerald-400/50 hover:text-emerald-300 sm:inline-flex"
             >
               <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
-              Download CV
+              {isArabic ? "السيرة الذاتية" : "Download CV"}
               <Download className="h-3.5 w-3.5 text-zinc-400" />
             </motion.button>
 
@@ -195,7 +211,7 @@ export function Navbar() {
                     onClick={() => setMobileOpen(false)}
                     className="text-base font-medium text-zinc-200 transition-colors hover:text-emerald-400"
                   >
-                    {link.label}
+                    {isArabic ? link.labelAr : link.label}
                   </a>
                 ))}
                 <button
@@ -207,7 +223,7 @@ export function Navbar() {
                   className="mt-2 inline-flex w-fit items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/15 px-4 py-2 text-xs font-semibold text-emerald-300"
                 >
                   <Download className="h-3.5 w-3.5" />
-                  Download CV
+                  {isArabic ? "تحميل السيرة الذاتية" : "Download CV"}
                 </button>
               </nav>
             </motion.div>

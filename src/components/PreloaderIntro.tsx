@@ -3,7 +3,9 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { AmbientBackground } from "@/components/AmbientBackground";
+import { useLanguage } from "@/context/LanguageContext";
 import { portfolioData } from "@/data/portfolio";
+import { portfolioDataAr } from "@/data/portfolioAr";
 
 interface PreloaderIntroProps {
   onComplete: () => void;
@@ -153,6 +155,7 @@ function playStageSound(kind: "slit" | "unfold" | "slam" | "lift") {
 
 export function PreloaderIntro({ onComplete }: PreloaderIntroProps) {
   const shouldReduceMotion = useReducedMotion();
+  const { isArabic } = useLanguage();
   const [phase, setPhase] = useState<Phase>("enter");
   const [stage, setStage] = useState<Stage>("void");
 
@@ -199,7 +202,7 @@ export function PreloaderIntro({ onComplete }: PreloaderIntroProps) {
   const chromeWord = (
     <div className="pointer-events-none absolute inset-x-0 top-[42.5%] z-10 flex justify-center overflow-hidden px-2">
       <span className="chrome-shimmer select-none whitespace-nowrap text-center font-display text-[7.5vw] leading-[0.88] font-black tracking-[0.03em] uppercase sm:text-[6.2vw] lg:text-[8.2rem] lg:scale-x-[1.13] lg:scale-y-[1.18]">
-        {portfolioData.displayName}
+        {isArabic ? portfolioDataAr.displayName : portfolioData.displayName}
       </span>
     </div>
   );
@@ -288,7 +291,7 @@ export function PreloaderIntro({ onComplete }: PreloaderIntroProps) {
                     }}
                     className="relative z-10 flex h-[23vh] max-h-[180px] w-[23vh] max-w-[180px] cursor-pointer items-center justify-center rounded-full bg-gradient-to-br from-emerald-300 via-emerald-400 to-teal-400 font-display text-[clamp(12px,1.9vh,17px)] font-black tracking-[0.32em] text-black transition-colors hover:from-emerald-200 hover:to-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300"
                   >
-                    ENTER
+                    {isArabic ? "دخول" : "ENTER"}
                   </motion.button>
                 </div>
 
@@ -298,11 +301,15 @@ export function PreloaderIntro({ onComplete }: PreloaderIntroProps) {
                     transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
                     className="font-display text-[clamp(16px,2.4vh,22px)] font-extrabold tracking-wide text-white"
                   >
-                    {portfolioData.brand}
+                    {isArabic ? portfolioDataAr.brand : portfolioData.brand}
                   </motion.p>
                   <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 font-mono text-[clamp(10px,1.4vh,12px)] tracking-wider text-emerald-300">
                     <span className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
-                    <span>Turn up your volume • Tap ENTER</span>
+                    <span>
+                      {isArabic
+                        ? "ارفع الصوت • اضغط دخول"
+                        : "Turn up your volume • Tap ENTER"}
+                    </span>
                   </div>
                 </div>
               </motion.div>
@@ -466,7 +473,9 @@ export function PreloaderIntro({ onComplete }: PreloaderIntroProps) {
                     className="pointer-events-none absolute inset-x-0 top-[42.5%] z-10 flex justify-center overflow-hidden px-2"
                   >
                     <span className="intro-chrome-text select-none whitespace-nowrap text-center font-display text-[7.5vw] leading-[0.88] font-black tracking-[0.03em] uppercase sm:text-[6.2vw] lg:text-[8.2rem] lg:scale-x-[1.32] lg:scale-y-[1.18]">
-                      {portfolioData.roleBigTitle}
+                      {isArabic
+                        ? portfolioDataAr.roleBigTitle
+                        : portfolioData.roleBigTitle}
                     </span>
                   </motion.div>
                 </div>

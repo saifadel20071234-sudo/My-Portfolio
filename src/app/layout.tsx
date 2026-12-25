@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
-import { Outfit, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Cairo, Outfit, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+
+const cairo = Cairo({
+  variable: "--font-cairo",
+  subsets: ["arabic", "latin"],
+  weight: ["500", "600", "700", "800", "900"],
+});
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -40,7 +46,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${outfit.variable} ${jakarta.variable} ${jetbrainsMono.variable} dark`}
+      className={`${outfit.variable} ${jakarta.variable} ${jetbrainsMono.variable} ${cairo.variable} dark`}
     >
       <body className="min-h-screen bg-black font-sans text-base text-[#f4f7f5] antialiased">
         {children}

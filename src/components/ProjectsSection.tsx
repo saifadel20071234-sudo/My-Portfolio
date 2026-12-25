@@ -6,7 +6,9 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, ChevronDown, ChevronUp, Globe, Terminal } from "lucide-react";
 import { GithubIcon } from "@/components/BrandIcons";
 import { SpotlightCard } from "@/components/SpotlightCard";
+import { useLanguage } from "@/context/LanguageContext";
 import { portfolioData, ProjectItem } from "@/data/portfolio";
+import { portfolioDataAr } from "@/data/portfolioAr";
 
 function ProjectMockup({ project }: { project: ProjectItem }) {
   return (
@@ -75,12 +77,14 @@ function ProjectMockup({ project }: { project: ProjectItem }) {
 }
 
 export function ProjectsSection() {
+  const { isArabic } = useLanguage();
   const [showAll, setShowAll] = useState(false);
+  const projectsList = isArabic ? portfolioDataAr.projects : portfolioData.projects;
   const initialCount = 4;
   const visibleProjects = showAll
-    ? portfolioData.projects
-    : portfolioData.projects.slice(0, initialCount);
-  const hiddenCount = portfolioData.projects.length - initialCount;
+    ? projectsList
+    : projectsList.slice(0, initialCount);
+  const hiddenCount = projectsList.length - initialCount;
 
   return (
     <section
@@ -96,14 +100,23 @@ export function ProjectsSection() {
           transition={{ duration: 0.45 }}
         >
           <p className="font-mono text-xs tracking-[0.25em] text-emerald-400 uppercase">
-            02 — MY WORK
+            {isArabic ? "02 — أعمالي" : "02 — MY WORK"}
           </p>
           <h2 className="mt-3 font-display text-3xl font-black tracking-tight text-white uppercase sm:text-5xl lg:text-6xl">
-            FEATURED <span className="text-emerald-400">PROJECTS.</span>
+            {isArabic ? (
+              <>
+                أبرز <span className="text-emerald-400">المشاريع.</span>
+              </>
+            ) : (
+              <>
+                FEATURED <span className="text-emerald-400">PROJECTS.</span>
+              </>
+            )}
           </h2>
           <p className="mt-3 max-w-2xl text-sm text-zinc-400 sm:text-lg">
-            A selection of projects that showcase my development journey,
-            technical skills, and problem-solving approach.
+            {isArabic
+              ? "مجموعة مختارة من المشاريع التي تعكس رحلتي في الذكاء الاصطناعي والأنظمة المدمجة وتطوير الويب المتكامل."
+              : "A selection of projects that showcase my development journey, technical skills, and problem-solving approach."}
           </p>
         </motion.div>
 
@@ -170,7 +183,7 @@ export function ProjectsSection() {
                   {/* Tech Stack */}
                   <div className="mt-7">
                     <p className="font-mono text-[11px] tracking-[0.22em] text-zinc-500 uppercase">
-                      Built With
+                      {isArabic ? "التقنيات المستخدمة" : "Built With"}
                     </p>
                     <div className="mt-2.5 flex flex-wrap gap-2">
                       {project.tech.map((t) => (
@@ -180,7 +193,7 @@ export function ProjectsSection() {
                           transition={{ type: "spring", stiffness: 420, damping: 22 }}
                           className="cursor-default rounded-full border border-white/10 bg-[#090d0b] px-3.5 py-1.5 font-mono text-xs text-zinc-200 transition-colors hover:border-emerald-400/50 hover:text-emerald-300"
                         >
-                          {t}
+                          <bdi dir="ltr">{t}</bdi>
                         </motion.span>
                       ))}
                     </div>
@@ -198,7 +211,7 @@ export function ProjectsSection() {
                       className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-5 py-2.5 font-mono text-xs font-semibold tracking-wider text-white transition-colors hover:border-emerald-400/50 hover:bg-emerald-500/15 hover:text-emerald-300"
                     >
                       <GithubIcon className="h-4 w-4" />
-                      VIEW ON GITHUB
+                      {isArabic ? "عرض على GitHub" : "VIEW ON GITHUB"}
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </motion.a>
                     {project.liveUrl && (
@@ -212,7 +225,7 @@ export function ProjectsSection() {
                         className="inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-500/15 px-5 py-2.5 font-mono text-xs font-semibold tracking-wider text-emerald-300 transition-colors hover:bg-emerald-400 hover:text-black"
                       >
                         <Globe className="h-4 w-4" />
-                        LIVE PROJECT
+                        {isArabic ? "معاينة المشروع" : "LIVE PROJECT"}
                         <ArrowUpRight className="h-3.5 w-3.5" />
                       </motion.a>
                     )}
@@ -236,12 +249,14 @@ export function ProjectsSection() {
             >
               {showAll ? (
                 <>
-                  Show Less Projects
+                  {isArabic ? "عرض مشاريع أقل" : "Show Less Projects"}
                   <ChevronUp className="h-4 w-4" />
                 </>
               ) : (
                 <>
-                  Show All Projects ({hiddenCount} More)
+                  {isArabic
+                    ? `عرض كل المشاريع (${hiddenCount} إضافية)`
+                    : `Show All Projects (${hiddenCount} More)`}
                   <ChevronDown className="h-4 w-4" />
                 </>
               )}
@@ -257,7 +272,7 @@ export function ProjectsSection() {
           className="mt-24 flex flex-col items-center justify-center gap-4 border-t border-white/10 pt-14 text-center"
         >
           <p className="font-mono text-xs tracking-[0.25em] text-zinc-400 uppercase">
-            Want to see more?
+            {isArabic ? "حابب تشوف مشاريع أكتر؟" : "Want to see more?"}
           </p>
           <a
             href={portfolioData.socials.github}
@@ -266,7 +281,7 @@ export function ProjectsSection() {
             className="inline-flex items-center gap-2.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-6 py-3 font-mono text-xs font-semibold tracking-wider text-emerald-300 transition-all hover:bg-emerald-400 hover:text-black"
           >
             <GithubIcon className="h-4 w-4" />
-            EXPLORE MY GITHUB
+            {isArabic ? "تصفح حسابي على GitHub" : "EXPLORE MY GITHUB"}
             <ArrowUpRight className="h-4 w-4" />
           </a>
         </motion.div>

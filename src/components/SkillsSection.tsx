@@ -4,13 +4,20 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Cpu, Users, ChevronRight, Sparkles } from "lucide-react";
 import { SpotlightCard } from "@/components/SpotlightCard";
+import { useLanguage } from "@/context/LanguageContext";
 import { portfolioData, SkillCategory } from "@/data/portfolio";
+import { portfolioDataAr, skillCategoryLabelsAr } from "@/data/portfolioAr";
 
 type SkillBranch = "technical" | "soft";
 
 export function SkillsSection() {
+  const { isArabic } = useLanguage();
   const [activeBranch, setActiveBranch] = useState<SkillBranch>("technical");
   const [activeCategory, setActiveCategory] = useState<SkillCategory>("All");
+
+  const softSkillsList = isArabic
+    ? portfolioDataAr.softSkills
+    : portfolioData.softSkills;
 
   const filteredSkills =
     activeCategory === "All"
@@ -30,14 +37,23 @@ export function SkillsSection() {
           transition={{ duration: 0.45 }}
         >
           <p className="font-mono text-xs tracking-[0.25em] text-emerald-400 uppercase">
-            03 — MY SKILLS
+            {isArabic ? "03 — مهاراتي" : "03 — MY SKILLS"}
           </p>
           <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white uppercase sm:text-4xl lg:text-5xl">
-            SKILLS <span className="text-emerald-400">MAP.</span>
+            {isArabic ? (
+              <>
+                خريطة <span className="text-emerald-400">المهارات.</span>
+              </>
+            ) : (
+              <>
+                SKILLS <span className="text-emerald-400">MAP.</span>
+              </>
+            )}
           </h2>
           <p className="mt-3 max-w-xl text-sm text-zinc-400 sm:text-base">
-            Explore my capabilities across Technical Engineering and Soft
-            Skills.
+            {isArabic
+              ? "استكشف قدراتي عبر فرعي الهندسة التقنية والمهارات الشخصية والقيادية."
+              : "Explore my capabilities across Technical Engineering and Soft Skills."}
           </p>
         </motion.div>
 
@@ -47,7 +63,7 @@ export function SkillsSection() {
           <div className="lg:col-span-4">
             <div className="relative space-y-3.5 rounded-2xl border border-white/10 bg-[#080c0a]/90 p-4 sm:space-y-4 sm:p-5">
               <p className="font-mono text-[11px] tracking-[0.22em] text-zinc-500 uppercase">
-                Select Branch
+                {isArabic ? "اختر الفرع" : "Select Branch"}
               </p>
 
               {/* Branch 1: Technical Skills */}
@@ -58,7 +74,7 @@ export function SkillsSection() {
                   whileHover={{ x: 4 }}
                   whileTap={{ scale: 0.98 }}
                   transition={{ type: "spring", stiffness: 400, damping: 24 }}
-                  className={`flex w-full cursor-pointer items-center justify-between rounded-xl border p-4 text-left transition-colors ${
+                  className={`flex w-full cursor-pointer items-center justify-between rounded-xl border p-4 text-start transition-colors ${
                     activeBranch === "technical"
                       ? "border-emerald-400/60 bg-emerald-500/15 text-white shadow-[0_0_25px_rgba(52,211,153,0.12)]"
                       : "border-white/10 bg-black/50 text-zinc-400 hover:border-emerald-500/35 hover:text-white"
@@ -76,10 +92,11 @@ export function SkillsSection() {
                     </div>
                     <div>
                       <p className="font-display text-sm font-bold">
-                        Technical Skills
+                        {isArabic ? "المهارات التقنية" : "Technical Skills"}
                       </p>
                       <p className="font-mono text-[10px] text-zinc-400">
-                        {portfolioData.skills.length} Technologies
+                        {portfolioData.skills.length}{" "}
+                        {isArabic ? "تقنية وأداة" : "Technologies"}
                       </p>
                     </div>
                   </div>
@@ -102,7 +119,7 @@ export function SkillsSection() {
                       transition={{ duration: 0.25 }}
                       className="overflow-hidden"
                     >
-                      <div className="mt-3 ml-5 space-y-1.5 border-l border-emerald-500/30 pl-4">
+                      <div className="mt-3 ms-5 space-y-1.5 border-s border-emerald-500/30 ps-4">
                         {portfolioData.skillCategories.map((category) => {
                           const isActive = activeCategory === category;
                           return (
@@ -112,7 +129,7 @@ export function SkillsSection() {
                               onClick={() => setActiveCategory(category)}
                               whileHover={{ x: 4 }}
                               whileTap={{ scale: 0.97 }}
-                              className={`relative flex w-full cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-left text-xs font-medium transition-colors ${
+                              className={`relative flex w-full cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-start text-xs font-medium transition-colors ${
                                 isActive
                                   ? "bg-emerald-400/15 font-semibold text-emerald-300"
                                   : "text-zinc-400 hover:bg-white/5 hover:text-white"
@@ -126,7 +143,9 @@ export function SkillsSection() {
                                       : "bg-zinc-600"
                                   }`}
                                 />
-                                {category}
+                                {isArabic
+                                  ? skillCategoryLabelsAr[category]
+                                  : category}
                               </span>
                             </motion.button>
                           );
@@ -161,11 +180,12 @@ export function SkillsSection() {
                     <Users className="h-4 w-4" />
                   </div>
                   <div>
-                    <p className="font-display text-sm font-bold">Soft Skills</p>
+                    <p className="font-display text-sm font-bold">
+                      {isArabic ? "المهارات الشخصية والقيادة" : "Soft Skills"}
+                    </p>
                     <p className="font-mono text-[10px] text-zinc-400">
-                      {portfolioData.softSkills.length > 0
-                        ? `${portfolioData.softSkills.length} Core Strengths`
-                        : "Coming Soon"}
+                      {softSkillsList.length}{" "}
+                      {isArabic ? "مهارات قيادية وشخصية" : "Core Strengths"}
                     </p>
                   </div>
                 </div>
@@ -194,10 +214,12 @@ export function SkillsSection() {
                 >
                   <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3 sm:mb-5">
                     <span className="font-mono text-xs tracking-wider text-emerald-400 uppercase">
-                      Technical Skills / {activeCategory}
+                      {isArabic
+                        ? `المهارات التقنية / ${skillCategoryLabelsAr[activeCategory]}`
+                        : `Technical Skills / ${activeCategory}`}
                     </span>
                     <span className="font-mono text-xs text-zinc-500">
-                      {filteredSkills.length} items
+                      {filteredSkills.length} {isArabic ? "عنصر" : "items"}
                     </span>
                   </div>
 
@@ -249,14 +271,14 @@ export function SkillsSection() {
                   transition={{ duration: 0.25 }}
                   className="flex min-h-[260px] flex-col items-center justify-center rounded-2xl border border-dashed border-emerald-500/25 bg-[#080c0a]/80 p-4 text-center sm:min-h-[300px] sm:p-6 lg:p-8"
                 >
-                  {portfolioData.softSkills.length > 0 ? (
+                  {softSkillsList.length > 0 ? (
                     <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2">
-                      {portfolioData.softSkills.map((item) => (
+                      {softSkillsList.map((item) => (
                         <motion.div
                           key={item.title}
                           whileHover={{ y: -4, scale: 1.02 }}
                         >
-                          <SpotlightCard className="h-full rounded-xl border border-white/10 bg-[#090d0b] p-5 text-left transition-colors hover:border-emerald-500/45">
+                          <SpotlightCard className="h-full rounded-xl border border-white/10 bg-[#090d0b] p-5 text-start transition-colors hover:border-emerald-500/45">
                             <h4 className="font-display text-sm font-bold text-white">
                               {item.title}
                             </h4>
@@ -275,12 +297,8 @@ export function SkillsSection() {
                         <Sparkles className="h-5 w-5" />
                       </div>
                       <h3 className="font-display text-lg font-bold text-white">
-                        Soft Skills
+                        {isArabic ? "المهارات الشخصية" : "Soft Skills"}
                       </h3>
-                      <p className="font-mono text-xs leading-relaxed text-zinc-400">
-                        This branch is ready — soft skills &amp; leadership
-                        strengths will be added here soon.
-                      </p>
                     </div>
                   )}
                 </motion.div>

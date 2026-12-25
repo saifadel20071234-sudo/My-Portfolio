@@ -4,7 +4,9 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { Mail, MessageCircle, Sparkles } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
+import { useLanguage } from "@/context/LanguageContext";
 import { portfolioData } from "@/data/portfolio";
+import { portfolioDataAr } from "@/data/portfolioAr";
 
 const heroSocials = [
   {
@@ -31,6 +33,10 @@ const heroSocials = [
 
 export function HeroSection() {
   const shouldReduceMotion = useReducedMotion();
+  const { isArabic } = useLanguage();
+  const roleTitle = isArabic ? portfolioDataAr.roleBigTitle : portfolioData.roleBigTitle;
+  const firstName = isArabic ? portfolioDataAr.firstName : portfolioData.firstName;
+  const pillars = isArabic ? portfolioDataAr.heroPillars : portfolioData.heroPillars;
 
   return (
     <section
@@ -48,9 +54,13 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="hero-chrome-glint select-none text-center font-display text-[13vw] leading-[0.88] font-black tracking-tight uppercase sm:text-[11vw] lg:text-[9.5rem]"
+          className={`hero-chrome-glint select-none text-center font-display leading-[0.95] font-black tracking-tight uppercase ${
+            isArabic
+              ? "text-[9.5vw] sm:text-[8.2vw] lg:text-[6.8rem]"
+              : "text-[13vw] leading-[0.88] sm:text-[11vw] lg:text-[9.5rem]"
+          }`}
         >
-          {portfolioData.roleBigTitle}
+          {roleTitle}
         </motion.h2>
       </div>
 
@@ -61,14 +71,14 @@ export function HeroSection() {
           initial={{ opacity: 0, x: -24 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="order-2 flex flex-col items-center pb-2 text-center lg:order-1 lg:col-span-4 lg:items-start lg:pb-36 lg:pl-8 lg:text-left"
+          className="order-2 flex flex-col items-center pb-2 text-center lg:order-1 lg:col-span-4 lg:items-start lg:pb-36 lg:ps-8 lg:text-start"
         >
           <span className="font-mono text-xs font-semibold tracking-[0.3em] text-emerald-400 uppercase">
-            Hello, I&apos;m
+            {isArabic ? "أهلاً، أنا" : "Hello, I'm"}
           </span>
 
           <h1 className="mt-1.5 font-display text-3xl font-black tracking-tight text-white uppercase sm:text-5xl">
-            {portfolioData.firstName}
+            {firstName}
           </h1>
 
           <div className="mt-5 flex items-center gap-2.5 sm:mt-7">
@@ -135,8 +145,8 @@ export function HeroSection() {
           transition={{ duration: 0.5, delay: 0.14 }}
           className="order-3 flex flex-col items-center pb-4 lg:col-span-4 lg:items-end lg:pb-24"
         >
-          <ul className="grid grid-cols-1 gap-2 text-left sm:grid-cols-2 sm:gap-x-6 lg:grid-cols-1 lg:space-y-2.5">
-            {portfolioData.heroPillars.map((pillar) => (
+          <ul className="grid grid-cols-1 gap-2 text-start sm:grid-cols-2 sm:gap-x-6 lg:grid-cols-1 lg:space-y-2.5">
+            {pillars.map((pillar) => (
               <motion.li
                 key={pillar}
                 whileHover={{ x: 6, scale: 1.03 }}

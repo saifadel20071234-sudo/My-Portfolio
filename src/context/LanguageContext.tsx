@@ -5,7 +5,7 @@ import {
   ReactNode,
   useContext,
   useEffect,
-  useSyncExternalStore,
+  useState,
 } from "react";
 
 export type Language = "en" | "ar";
@@ -17,9 +17,6 @@ interface LanguageContextValue {
   toggleLang: () => void;
 }
 
-const STORAGE_KEY = "portfolio-lang";
-const LANG_EVENT = "portfolio-lang-change";
-
 const LanguageContext = createContext<LanguageContextValue>({
   lang: "en",
   isArabic: false,
@@ -27,37 +24,16 @@ const LanguageContext = createContext<LanguageContextValue>({
   toggleLang: () => {},
 });
 
-function subscribe(callback: () => void) {
-  window.addEventListener("storage", callback);
-  window.addEventListener(LANG_EVENT, callback);
-  return () => {
-    window.removeEventListener("storage", callback);
-    window.removeEventListener(LANG_EVENT, callback);
-  };
-}
-
-function getSnapshot(): Language {
-  return window.localStorage.getItem(STORAGE_KEY) === "ar" ? "ar" : "en";
-}
-
-function getServerSnapshot(): Language {
-  return "en";
-}
-
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const lang = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const [lang, setLang] = useState<Language>("en");
 
   useEffect(() => {
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     document.documentElement.lang = lang;
   }, [lang]);
 
-  const setLang = (next: Language) => {
-    window.localStorage.setItem(STORAGE_KEY, next);
-    window.dispatchEvent(new Event(LANG_EVENT));
-  };
-
-  const toggleLang = () => setLang(lang === "en" ? "ar" : "en");
+  const toggleLang = () =>
+    setLang((prev) => (prev === "en" ? "ar" : "en"));
 
   return (
     <LanguageContext.Provider

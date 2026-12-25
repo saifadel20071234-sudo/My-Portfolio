@@ -248,13 +248,13 @@ export function ContactSection() {
         {/* Footer */}
         <footer className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-8 text-center text-xs text-zinc-500 sm:mt-20 sm:flex-row sm:text-start">
           <p>
-            © 2026 {isArabic ? portfolioDataAr.fullName : portfolioData.fullName}.{" "}
+            © 2026 {portfolioData.fullName}.{" "}
             {isArabic ? "جميع الحقوق محفوظة." : "All rights reserved."}
           </p>
-          <p className="font-mono text-[11px]">
-            {isArabic ? "صُمم وطُوّر بكل" : "Designed & built with"}{" "}
-            <span className="text-emerald-400">♥</span>{" "}
-            {isArabic ? "في مصر" : "in Egypt"}
+          <p className="font-mono text-[11px] text-zinc-400">
+            {isArabic
+              ? "AI Engineering • Edge Robotics • Full-Stack"
+              : "AI Engineering • Edge Robotics • Full-Stack"}
           </p>
         </footer>
       </div>

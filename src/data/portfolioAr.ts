@@ -16,41 +16,41 @@ export const skillCategoryLabelsAr: Record<SkillCategory, string> = {
 };
 
 export const portfolioDataAr = {
-  brand: "سيف الإسلام عادل.",
-  firstName: "سيف",
-  fullName: "سيف الإسلام عادل",
-  displayName: "سيف الإسلام",
-  roleBigTitle: "مهندس ذكاء اصطناعي",
-  roleSubtitle: "مهندس ذكاء اصطناعي ومطور أنظمة",
+  brand: "Saif El-Islam Adel.",
+  firstName: "SAIF",
+  fullName: "SAIF EL-ISLAM ADEL",
+  displayName: "SAIF EL-ISLAM",
+  roleBigTitle: "AI ENGINEER",
+  roleSubtitle: "AI Engineer & Developer",
   location: "كفر الشيخ / القاهرة، مصر",
   heroPillars: [
-    "الذكاء الاصطناعي وتعلّم الآلة",
-    "تطوير الويب المتكامل وإنترنت الأشياء",
-    "البرمجة بالذكاء الاصطناعي (Vibe Coding)",
-    "تحليل البيانات واستخلاص الرؤى",
+    "AI & Machine Learning",
+    "Full-Stack & IoT Systems",
+    "Professional Vibe Coding",
+    "Data Analysis & Insights",
   ],
   about: {
     headline: "طالب بكلية الذكاء الاصطناعي،",
-    highlight: "مهندس أتمتة بالذكاء الاصطناعي ومطور أنظمة.",
+    highlight: "AI Engineer & Developer.",
     paragraphs: [
-      "طالب بالفرقة الثانية بكلية الذكاء الاصطناعي — جامعة كفر الشيخ الأهلية (KNU) بتقدير جيد جداً (GPA 3.0 / 4.0)، وسجل حافل في المسابقات الهندسية القومية — من أبرزها الفوز بالمركز الثاني على مستوى الجمهورية في مسار إنترنت الأشياء بمسابقة RoboDam 2026 من بين 45 فريقاً جامعياً.",
-      "أربط بين الأنظمة المادية (Hardware)، وتحليل البيانات، وتدفقات الأتمتة بالذكاء الاصطناعي، والبرمجة السريعة المتقنة (Vibe Coding) لبناء معماريات برمجية حديثة: بدءاً من حصاد الطاقة الكهرضغطية، واستشعار Wi-Fi CSI، والروبوتات الطرفية بـ ONNX، وصولاً لأبحاث معالجة اللغة العربية وتطبيقات الويب الكاملة بـ Next.js و FastAPI.",
+      "طالب بالفرقة الثانية بكلية الذكاء الاصطناعي — جامعة كفر الشيخ الأهلية (KNU) بمعدل تراكمي 3.0 / 4.0، وسجل حافل في المسابقات الهندسية القومية — من أبرزها الفوز بالمركز الثاني على مستوى الجمهورية في مسار IoT بمسابقة RoboDam 2026 من بين 45 فريقاً جامعياً.",
+      "أربط بين الـ Hardware و Data Analysis و Vibe Coding لبناء أنظمة برمجية حديثة: بدءاً من Piezoelectric energy harvesting، واستشعار Wi-Fi CSI، و ONNX Edge Robotics، وصولاً لأبحاث Arabic NLP وتطبيقات Full-Stack باستخدام Next.js و FastAPI.",
       "وإلى جانب الهندسة، أتممت حفظ القرآن الكريم كاملاً برواية حفص عن عاصم — وهو إنجاز يرسّخ الانضباط، وقوة الذاكرة، والتركيز العميق، والأمانة المهنية في كل فريق أقوده.",
     ],
     cards: [
       {
         index: "01",
-        title: "الذكاء الاصطناعي والرؤية الحاسوبية",
+        title: "AI & COMPUTER VISION",
         subtitle: "PyTorch • ONNX • OpenCV • NLP",
       },
       {
         index: "02",
-        title: "الأنظمة الطرفية وإنترنت الأشياء",
+        title: "EDGE & IOT SYSTEMS",
         subtitle: "ESP32 • Wi-Fi CSI • RPi 5 • Arduino",
       },
       {
         index: "03",
-        title: "الويب المتكامل والأنظمة الوكيلة",
+        title: "FULL-STACK & AGENTIC AI",
         subtitle: "Next.js • FastAPI • Flask • PWA",
       },
     ],
@@ -261,8 +261,8 @@ export const portfolioDataAr = {
     },
     {
       ...portfolioData.projects[10],
-      categoryLabel: "معالجة اللغات الطبيعية والبحث العلمي",
-      title: "دراسة استرجاع المعلومات العربي.",
+      categoryLabel: "NLP & RESEARCH",
+      title: "Arabic IR Study.",
       subtitle: "أثر المعالجة الصرفية في عصر النماذج الكثيفة (Quran QA 2023)",
       description:
         "دراسة بحثية قابلة لإعادة الإنتاج تبحث هل التطبيع العربي والتجذيع الخفيف (Tashaphyne) واستخراج الجذور (ISRI) ما زالوا يحسّنون BM25 مقارنة بالنماذج الكثيفة (mE5-small) والدمج الهجين RRF.",

@@ -54,11 +54,7 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className={`hero-chrome-glint select-none text-center font-display leading-[0.95] font-black tracking-tight uppercase ${
-            isArabic
-              ? "text-[9.5vw] sm:text-[8.2vw] lg:text-[6.8rem]"
-              : "text-[13vw] leading-[0.88] sm:text-[11vw] lg:text-[9.5rem]"
-          }`}
+          className="hero-chrome-glint select-none text-center font-display text-[13vw] leading-[0.88] font-black tracking-tight uppercase sm:text-[11vw] lg:text-[9.5rem]"
         >
           {roleTitle}
         </motion.h2>

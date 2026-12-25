@@ -6,14 +6,16 @@ import { Cpu, Users, ChevronRight, Sparkles } from "lucide-react";
 import { SpotlightCard } from "@/components/SpotlightCard";
 import { useLanguage } from "@/context/LanguageContext";
 import { portfolioData, SkillCategory } from "@/data/portfolio";
-import { portfolioDataAr, skillCategoryLabelsAr } from "@/data/portfolioAr";
+import { portfolioDataAr } from "@/data/portfolioAr";
 
 type SkillBranch = "technical" | "soft";
 
 export function SkillsSection() {
   const { isArabic } = useLanguage();
   const [activeBranch, setActiveBranch] = useState<SkillBranch>("technical");
-  const [activeCategory, setActiveCategory] = useState<SkillCategory>("All");
+  const [activeCategory, setActiveCategory] = useState<SkillCategory>(
+    "AI & Machine Learning"
+  );
 
   const softSkillsList = isArabic
     ? portfolioDataAr.softSkills
@@ -143,9 +145,7 @@ export function SkillsSection() {
                                       : "bg-zinc-600"
                                   }`}
                                 />
-                                {isArabic
-                                  ? skillCategoryLabelsAr[category]
-                                  : category}
+                                {category}
                               </span>
                             </motion.button>
                           );
@@ -214,9 +214,7 @@ export function SkillsSection() {
                 >
                   <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3 sm:mb-5">
                     <span className="font-mono text-xs tracking-wider text-emerald-400 uppercase">
-                      {isArabic
-                        ? `المهارات التقنية / ${skillCategoryLabelsAr[activeCategory]}`
-                        : `Technical Skills / ${activeCategory}`}
+                      Technical Skills / {activeCategory}
                     </span>
                     <span className="font-mono text-xs text-zinc-500">
                       {filteredSkills.length} {isArabic ? "عنصر" : "items"}

@@ -85,10 +85,10 @@ export const portfolioData = {
   ],
   about: {
     headline: "Artificial Intelligence Undergraduate,",
-    highlight: "AI Automation Engineer & Vibe Coder.",
+    highlight: "AI Engineer & Developer.",
     paragraphs: [
       "I'm a 2nd-year Artificial Intelligence student at Kafr El-Sheikh National University (KNU) with a 3.0/4.0 GPA and a proven record of national engineering competition success — including 2nd Place Nationwide in IoT at RoboDam 2026 out of 45 university teams.",
-      "I bridge physical hardware, Data Analysis, AI Automation workflows, and rapid Vibe Coding with modern software architectures: from Piezoelectric energy harvesting, Wi-Fi CSI sensing, and ONNX Edge Robotics to Arabic NLP research, multi-agent AI systems, and Full-Stack Next.js & FastAPI applications.",
+      "I bridge physical hardware, Data Analysis, and rapid Vibe Coding with modern software architectures: from Piezoelectric energy harvesting, Wi-Fi CSI sensing, and ONNX Edge Robotics to Arabic NLP research, multi-agent AI systems, and Full-Stack Next.js & FastAPI applications.",
       "Beyond engineering, I have completed the full memorization of the Holy Quran (Hafiz, Hafs 'an 'Asim) — an achievement that anchors my discipline, sharp memory, ethical integrity, and deep focus in every team I lead.",
     ],
     cards: [

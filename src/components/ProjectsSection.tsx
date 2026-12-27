@@ -63,14 +63,6 @@ function ProjectMockup({ project }: { project: ProjectItem }) {
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
         </div>
       )}
-
-      {/* Floating Bottom-Right Category Pill matching video */}
-      <div className="mt-3 flex justify-end">
-        <span className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-black/90 px-3 py-1.5 font-mono text-[11px] font-medium tracking-wider text-zinc-200">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-          {project.categoryLabel}
-        </span>
-      </div>
       </SpotlightCard>
     </motion.div>
   );

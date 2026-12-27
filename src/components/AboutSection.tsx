@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { SpotlightCard } from "@/components/SpotlightCard";
 import { useLanguage } from "@/context/LanguageContext";
 import { portfolioData } from "@/data/portfolio";
 import { portfolioDataAr } from "@/data/portfolioAr";
@@ -69,33 +68,6 @@ export function AboutSection() {
             <div className="mt-6 space-y-4 text-base leading-relaxed text-zinc-300 sm:text-lg">
               {about.paragraphs.map((p, idx) => (
                 <p key={idx}>{p}</p>
-              ))}
-            </div>
-
-            <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
-              {about.cards.map((card) => (
-                <motion.div
-                  key={card.index}
-                  whileHover={{ y: -6, scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  transition={{ type: "spring", stiffness: 380, damping: 24 }}
-                >
-                  <SpotlightCard className="h-full cursor-default rounded-xl border border-white/10 bg-[#080c0a] p-5 transition-colors hover:border-emerald-500/50 hover:bg-[#0c1410]">
-                    <div className="flex items-center gap-2 font-mono text-xs font-semibold text-emerald-400">
-                      <span>{card.index}</span>
-                      <span className="h-px w-4 bg-white/20" />
-                      <span className="text-[10px] tracking-widest text-zinc-500">
-                        {isArabic ? "تخصص" : "SERVICE"}
-                      </span>
-                    </div>
-                    <h4 className="mt-3 font-display text-sm font-extrabold tracking-wide text-white">
-                      {card.title}
-                    </h4>
-                    <p className="mt-1 font-mono text-xs text-zinc-400">
-                      {card.subtitle}
-                    </p>
-                  </SpotlightCard>
-                </motion.div>
               ))}
             </div>
           </motion.div>
